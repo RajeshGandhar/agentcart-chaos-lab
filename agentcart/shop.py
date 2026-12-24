@@ -528,15 +528,11 @@ class Shop(Party):
             "fulfillment": {
                 **({"expectations": order["expectations"]} if order.get("expectations") else {}),
                 "events": [
-                    {
-                        "id": f"ship_{i}",
-                        "type": "shipped",
-                        "occurred_at": s["at"],
-                        "line_items": [{"id": f"li_{i}", "quantity": s["quantity"]}],
-                    }
-                    for i, s in enumerate(order["shipped"], 1)
-                    if s["quantity"]
-                ]
+                    {"id": f"{kind}_{i}", "type": kind, "occurred_at": s["at"], "line_items": [{"id": f"li_{i}", "quantity": n}]}
+                    for i, (s, line) in enumerate(zip(order["shipped"], order["lines"], strict=False), 1)
+                    for kind, n in (("shipped", s["quantity"]), ("canceled", line["quantity"] - s["quantity"]))
+                    if n  # the schema allows no empty event, so units that will not come are their own event
+                ],
             },
             "adjustments": [
                 {

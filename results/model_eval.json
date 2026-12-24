@@ -1,0 +1,5 @@
+{
+  "status": "not run",
+  "reason": "ANTHROPIC_API_KEY is not set",
+  "model": "claude-opus-5-6"
+}

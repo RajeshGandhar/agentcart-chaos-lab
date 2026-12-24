@@ -1,11 +1,11 @@
 {
  "label": "planted-development",
- "judge_sha256": "be84c52dffd4154a",
+ "judge_sha256": "a776b64de6075b40",
  "set": "planted",
  "seed": 101,
  "disputes": 288,
- "agree": 286,
- "agreement_pct": 99.31,
+ "agree": 287,
+ "agreement_pct": 99.65,
  "by_case": {
   "shop_new_key_on_retry": [
    15,
@@ -36,7 +36,7 @@
    16
   ],
   "psp_ignores_idempotency_key": [
-   15,
+   16,
    16
   ],
   "psp_ignores_expiry": [
@@ -86,7 +86,7 @@
    72
   ],
   "gaps": [
-   70,
+   71,
    72
   ]
  },
@@ -103,22 +103,6 @@
    ],
    "reasons": [
     "psp: Charged 2 times on 1 request key(s)."
-   ]
-  },
-  {
-   "index": 205,
-   "case": "psp_ignores_idempotency_key",
-   "evidence": "gaps",
-   "truth": [
-    "psp"
-   ],
-   "verdict": [
-    "psp",
-    "shop"
-   ],
-   "reasons": [
-    "psp: Charged 3 times on 1 request key(s).",
-    "shop: Owes the buyer 3501 for goods not sent and asked for no refund."
    ]
   }
  ]

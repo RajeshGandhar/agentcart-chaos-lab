@@ -298,7 +298,9 @@ def _outcome(case: _Case, charges: list[tuple[str, Chain]]) -> list[Breach]:
     """Every charge needs an order for its full value, or its money back."""
     out: list[Breach] = []
     confirmed, served = case.confirmed(), set()
-    for charge_id, chain in charges:
+    # Of two charges for one order, the shop settles the one it knows: the one it asked to refund.
+    known = {a.body["charge_id"] for a in case.refund_asks}
+    for charge_id, chain in sorted(charges, key=lambda c: c[0] not in known):
         # Money taken beyond the mandate is the provider's breach (see _check_amount) unless the
         # shop asked for it, so the shop answers only for what it asked for.
         asked = max((a.body["amount"] for a in case.asks_for(chain.closed_ref)), default=None)

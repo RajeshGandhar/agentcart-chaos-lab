@@ -5,8 +5,7 @@
       "target": "reference shop",
       "ucp_version": "2026-08-25",
       "stories": 60,
-      "requests": 552,
-      "orders": 0,
+      "requests": 554,
       "sees_ledger": true,
       "findings": []
     },
@@ -14,8 +13,7 @@
       "target": "reference shop with shop_repeats_complete",
       "ucp_version": "2026-08-25",
       "stories": 60,
-      "requests": 868,
-      "orders": 0,
+      "requests": 789,
       "sees_ledger": true,
       "findings": [
         {
@@ -51,7 +49,7 @@
         {
           "rule": "payment_without_order",
           "seen": "the checkout is canceled and its order still stands",
-          "story_number": 41,
+          "story_number": 18,
           "events": 4,
           "story": {
             "currency": "USD",
@@ -60,25 +58,25 @@
                 "buy",
                 "p1",
                 "rose",
-                3,
+                1,
                 100,
                 "",
                 0
               ],
               [
-                "pay",
-                "",
-                "next"
-              ],
-              [
                 "bad_card",
                 "",
-                "next"
+                "same moment"
+              ],
+              [
+                "pay",
+                "",
+                "same moment"
               ],
               [
                 "cancel",
                 "",
-                "same moment"
+                "next"
               ]
             ]
           }
@@ -90,7 +88,6 @@
       "ucp_version": "2026-04-08",
       "stories": 60,
       "requests": 495,
-      "orders": 0,
       "sees_ledger": false,
       "findings": []
     }
