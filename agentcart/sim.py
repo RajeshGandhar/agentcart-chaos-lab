@@ -13,7 +13,7 @@ from .agent import Agent, Intent, Planner, scripted_planner
 from .bugs import owner
 from .crypto import make_key
 from .faults import Schedule
-from .pricing import DISCOUNTS, price_lines
+from .pricing import DISCOUNTS, convert, price_lines
 from .psp import Psp
 from .runtime import Call, Party, Reply, Request, Sleep, Spawn, Task, dumps, reply_message, request_message
 from .shop import Product, Shop
@@ -25,10 +25,10 @@ MAX_STEPS = 20_000
 PARTY_NAMES = ("shop", "psp", "agent", "user")
 
 
-def catalogue() -> list[Product]:
+def catalogue(currency: str = "USD") -> list[Product]:
     return [
-        Product("rose", "Bouquet of roses", 3_501, 50, "A dozen red roses.", ["Lovely."]),
-        Product("tulip", "Spring tulips", 2_999, 50, "Mixed tulips.", ["Fresh."]),
+        Product("rose", "Bouquet of roses", convert(3_501, currency), 50, "A dozen red roses.", ["Lovely."]),
+        Product("tulip", "Spring tulips", convert(2_999, currency), 50, "Mixed tulips.", ["Fresh."]),
     ]
 
 
@@ -43,14 +43,14 @@ def build_parties(
         return frozenset(b for b in bugs if owner(b) == name)
 
     return (
-        Shop(keys["shop"], jwks, own("shop"), products=catalogue(), currency=currency),
+        Shop(keys["shop"], jwks, own("shop"), products=catalogue(currency), currency=currency),
         Psp(keys["psp"], jwks, own("psp"), **(psp_options or {})),
         Agent(keys["agent"], jwks, own("agent"), planner=planner, deterministic=deterministic),
     )
 
 
 def intents_of(schedule: Schedule) -> list[tuple[int, Intent]]:
-    prices = {p.sku: p.price for p in catalogue()}
+    prices = {p.sku: p.price for p in catalogue(schedule.currency)}
     ttl = {e.at: int(e.value) for e in schedule.events if e.kind == "short_mandate"}
     out = []
     for buy in schedule.buys:
@@ -94,6 +94,9 @@ class World:
                 self.fired.add(index)
             elif event.kind == "hostile":
                 self.shop.hostile = str(event.value)
+                self.fired.add(index)
+            elif event.kind == "round":
+                self.psp.payable_step = int(event.value)
                 self.fired.add(index)
             elif event.kind == "short_mandate":
                 self.fired.add(index)

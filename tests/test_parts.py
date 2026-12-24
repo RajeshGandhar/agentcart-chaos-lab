@@ -5,9 +5,9 @@ import copy
 import pytest
 
 from agentcart.crypto import SignatureError, jcs, jws_sign, jws_verify, make_key, sign_message, verify_message
-from agentcart.explore import broken_rules, find_and_shrink, schedule_for
-from agentcart.faults import Buy, Event, Schedule
-from agentcart.pricing import price_lines, refund_for_missing, split
+from agentcart.explore import broken_rules, explore, find_and_shrink, schedule_for
+from agentcart.faults import NETWORK, WORLD, Buy, Event, Schedule
+from agentcart.pricing import convert, price_lines, refund_for_missing, split
 from agentcart.rules import RULES, check, check_world
 from agentcart.shrink import shrink
 from agentcart.sim import run
@@ -142,3 +142,32 @@ def test_units_that_are_not_sent_are_signed_as_canceled():
     order = next(v for k, v in world.agent.hooks.items() if k.endswith("-shipped"))
     assert [(e["type"], e["line_items"][0]["quantity"]) for e in order["fulfillment"]["events"]] == [("canceled", 2)]
     assert sum(e["amount"] for e in world.psp.ledger if e["kind"] == "refund") == world.psp.ledger[0]["amount"]
+
+
+def test_the_order_must_be_what_the_buyer_signed():
+    schedule = Schedule((Buy("p1", quantity=3),))
+    assert "unexplained_charge" in broken_rules(schedule, {"shop_swaps_after_signing"})
+    assert "unexplained_charge" in broken_rules(schedule, {"shop_shrinks_order"})
+
+
+# --- currency rounding ----------------------------------------------------------------------
+
+
+def test_prices_round_to_the_minor_unit_of_the_currency():
+    assert [convert(3_501, c) for c in ("USD", "JPY", "KWD", "INR")] == [3_501, 5_252, 10_748, 297_585]
+
+
+@pytest.mark.parametrize("currency", ["USD", "JPY", "KWD", "INR"])
+def test_an_amount_the_network_cannot_take_is_rounded_down_and_signed_again(currency):
+    world = run(Schedule((Buy("p1", quantity=3, discount="10OFF"),), (Event("round", "psp", 100), Event("short_ship", "rose", 1)), currency))
+    charge, refund = world.psp.ledger
+    assert world.agent.purchases["p1"].status == "bought" and check_world(world) == []
+    assert charge["amount"] % 100 == 0 == refund["amount"] % 100
+    lines = price_lines([("rose", 3)], [convert(3_501, currency)], ["10OFF"])[1]
+    assert 0 < lines[-1]["amount"] - charge["amount"] < 100
+
+
+def test_a_short_search_delivers_every_kind_of_fault():
+    tally = explore(1, 1_100)
+    assert set(tally.kinds) == {*NETWORK, *WORLD, "hostile"} and tally.failures == []
+    assert 0 < tally.all_met < tally.some_met <= tally.aimed < tally.schedules

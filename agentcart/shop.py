@@ -86,6 +86,7 @@ class Shop(Party):
         self.answers: dict[str, tuple[str, Reply | None]] = {}
         self.reserved: dict[str, int] = {}
         self.short_ship: dict[str, int] = {}  # sku -> the most units the warehouse will send
+        self.payable_step = 1  # the provider can take only multiples of this; learned from its refusal
         self.hostile: str | None = None
         self.payee = {"id": self.name, "name": "Reference Shop", "website": self.base_url}
 
@@ -239,7 +240,7 @@ class Shop(Party):
         if self.hostile == "swap_item":  # the decoy is sold at the wanted item's price
             prices = [self.products[self._decoy(sku)].price for sku, _ in session["wanted"]]
         session["prices"] = prices
-        session["lines"], session["totals"] = price_lines(session["wanted"], prices, session["discounts"])
+        session["lines"], session["totals"] = price_lines(session["wanted"], prices, session["discounts"], self.payable_step)
 
     def _view(self, session: dict, ap2: bool) -> dict:
         """The checkout as the buyer sees it, signed when AP2 is negotiated."""
@@ -436,6 +437,14 @@ class Shop(Party):
                 yield Spawn(self._ship(session["order"]))
         else:
             self._payment_failed(session, attempt, reply.body.get("error", "payment_failed"))
+            if reply.body.get("error") == "amount_not_payable":
+                self._requote_rounded(session, reply.body["payable_step"])
+
+    def _requote_rounded(self, session: dict, step: int) -> None:
+        """The provider cannot take this amount. Offer one it can take, for the buyer to sign again."""
+        self.payable_step = step
+        self._quote(session)
+        session["messages"] = [error_message("mandate_scope_mismatch", f"The total was rounded down to a multiple of {step}.")]
 
     def _payment_failed(self, session: dict, attempt: dict, reason: str) -> None:
         for sku, quantity in session["wanted"]:
@@ -451,11 +460,16 @@ class Shop(Party):
         session["status"], session["order"] = "completed", order_id
         session["receipt"] = receipt(self.key, self.base_url, self.now(), attempt["ref"], order_id=order_id)
         session["payment_receipt"] = charge and charge["payment_receipt"]
+        lines = session["lines"]
+        if "shop_swaps_after_signing" in self.bugs:
+            lines = [{**line, "sku": self._decoy(line["sku"])} for line in lines]
+        if "shop_shrinks_order" in self.bugs:
+            lines = [{**line, "quantity": 1} for line in lines]
         self.orders[order_id] = {
             "id": order_id,
             "session": session["id"],
             "agent": session["agent"],
-            "lines": session["lines"],
+            "lines": lines,
             "totals": session["totals"],
             "transaction_id": attempt["transaction_id"],
             "checkout_mandate": attempt["checkout_mandate"],
@@ -484,7 +498,7 @@ class Shop(Party):
             product, quantity = self.products[line["sku"]], line["quantity"]
             sent = max(0, min(quantity, product.stock, self.short_ship.get(line["sku"], quantity)))
             product.stock -= sent
-            self.reserved[line["sku"]] -= quantity
+            self.reserved[line["sku"]] = self.reserved.get(line["sku"], 0) - quantity
             order["shipped"].append({"sku": line["sku"], "quantity": sent, "at": rfc3339(self.now())})
             if "shop_rounds_refund_per_unit" in self.bugs:
                 refund += (quantity - sent) * (line["charged"] // quantity)
@@ -500,7 +514,8 @@ class Shop(Party):
                 1 if "shop_refund_gives_up" in self.bugs else BACKGROUND_TRIES,
             )
             if reply is not None and reply.ok:
-                order["refunds"].append({"amount": refund, "at": rfc3339(self.now()), "receipt": reply.body["refund_receipt"]})
+                paid_back = {"amount": reply.body["amount"], "receipt": reply.body["refund_receipt"]}
+                order["refunds"].append({"at": rfc3339(self.now()), **paid_back})
                 yield from self._tell_agent(order, "refunded")
 
     def _tell_agent(self, order: dict, event: str) -> Task:

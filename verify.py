@@ -41,19 +41,19 @@ import random  # noqa: E402
 
 from agentcart import versions  # noqa: E402
 from agentcart.bugs import BUGS  # noqa: E402
-from agentcart.disputes import CASES, MODES, make_dispute  # noqa: E402
+from agentcart.disputes import CASES, CONTROLS, MODES, make_dispute  # noqa: E402
 from agentcart.evidence import collect  # noqa: E402
 from agentcart.explore import WORKERS, explore, find_and_shrink  # noqa: E402
-from agentcart.faults import CURRENCIES, SKUS, Buy, Schedule  # noqa: E402
+from agentcart.faults import CURRENCIES, NETWORK, SKUS, WORLD, Buy, Schedule  # noqa: E402
 from agentcart.lab import Lab  # noqa: E402
 from agentcart.rules import check_world  # noqa: E402
 from agentcart.sim import run  # noqa: E402
 from agentcart.timeline import render_html  # noqa: E402
 
 PURCHASES, HTTP_PURCHASES = 1_000, 100
-BUG_SEED, DISPUTE_SEED, EXPLORE_SEED = 7, 9_001, 1  # DISPUTE_SEED was never used while the judge was being written
-DISPUTES, REPLAYS, MAX_EVENTS, MIN_AGREEMENT = 300, 20, 8, 95.0
-SCHEDULES, FAST_SCHEDULES = 52_000, 1_000  # 52,000 because a few random schedules repeat and must not count twice
+BUG_SEED, DISPUTE_SEED, EXPLORE_SEED = 7, 9_002, 1  # DISPUTE_SEED was never used while the judge was being changed
+DISPUTES, CONTROLLED, REPLAYS, MAX_EVENTS, MIN_AGREEMENT = 300, 100, 20, 8, 95.0
+SCHEDULES, FAST_SCHEDULES = 52_000, 1_100  # a few more than needed: random schedules can repeat and must not count twice
 
 Result = tuple[bool, str, dict]
 
@@ -125,10 +125,16 @@ def check_verdicts(pool: ProcessPoolExecutor) -> Result:
     percent = round(100 * agree / DISPUTES, 2)
     misses = [r for r in rows if not r["agrees"]]
     by_mode = {m: [sum(r["agrees"] for r in rows if r["evidence"] == m), sum(r["evidence"] == m for r in rows)] for m in MODES}
+    controls = list(pool.map(make_dispute, [(DISPUTE_SEED, i, CONTROLS) for i in range(CONTROLLED)], chunksize=5))
+    accused = [r for r in controls if not r["agrees"]]
     text = f"{agree}/{DISPUTES} = {percent}% agree with the known truth (need {MIN_AGREEMENT}%), {len(misses)} misses"
+    text += f"; {len(accused)} of {CONTROLLED} faultless runs blamed on someone"
+    for miss in misses + accused:
+        text += f"\n       miss: {miss['case']}, {miss['evidence']} evidence, truth {miss['truth']}, verdict {miss['verdict']}"
     data = {"seed": DISPUTE_SEED, "disputes": DISPUTES, "agree": agree, "agreement_pct": percent, "by_evidence": by_mode}
     data |= {"cases": dict(Counter(r["case"] for r in rows)), "misses": misses}
-    return percent >= MIN_AGREEMENT, text, data
+    data |= {"controls": CONTROLLED, "false_accusations": len(accused), "accused": accused}
+    return percent >= MIN_AGREEMENT and len(accused) <= CONTROLLED * (100 - MIN_AGREEMENT) / 100, text, data
 
 
 def check_conformance() -> Result:
@@ -143,14 +149,17 @@ def check_conformance() -> Result:
 def check_exploration(count: int, needed: int) -> Result:
     tally = explore(EXPLORE_SEED, count)
     distinct, broke = len(tally.digests), len(tally.failures)
+    unused = sorted({*NETWORK, *WORLD, "hostile"} - set(tally.kinds))
     text = f"{distinct} different schedules explored (need {needed}), {broke} broke a money rule in the reference system"
+    text += f"; fault kinds never delivered: {', '.join(unused) or 'none'}"
     data = {
         "seed": EXPLORE_SEED, "schedules": tally.schedules, "distinct": distinct, "reference_failures": broke,
-        "every_fault_met_a_message": tally.fired, "at_least_one_fault_met_a_message": tally.some_fired,
+        "with_a_message_fault": tally.aimed, "every_message_fault_met_its_message": tally.all_met,
+        "at_least_one_met_its_message": tally.some_met, "kinds_never_delivered": unused,
         "faults_delivered": dict(tally.kinds.most_common()), "purchase_outcomes": dict(tally.outcomes.most_common()),
         "failures": tally.failures[:20],
     }  # fmt: skip
-    return distinct >= needed and broke == 0, text, data
+    return distinct >= needed and broke == 0 and not unused, text, data
 
 
 def write_pages(bugs: list[dict], folder: Path) -> None:
@@ -187,7 +196,7 @@ def main() -> int:
         report(4, "Fault verdict", "verdicts.json", check_verdicts(pool))
     if fast:
         print("[ -- ] 5. Official conformance suite: not run in fast mode")
-        report(6, "Exploration (fast: 1,000)", "exploration.json", check_exploration(FAST_SCHEDULES, FAST_SCHEDULES))
+        report(6, "Exploration (fast: 1,000)", "exploration.json", check_exploration(FAST_SCHEDULES, 1_000))
     else:
         with ThreadPoolExecutor(1) as side:  # the suite mostly waits, so it runs beside the search
             suite = side.submit(check_conformance)

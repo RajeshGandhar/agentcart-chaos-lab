@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from .bugs import BUGS, UNSEEN, UNSEEN2, owner
+from .bugs import BUGS, REVIEW, UNSEEN, UNSEEN2, owner
 from .evidence import collect, damage
 from .explore import broken_rules, schedule_for
 from .faults import Schedule
@@ -13,9 +13,11 @@ from .sim import run
 from .verdict import judge
 
 MODES = ("complete", "withheld", "forged", "gaps")
-CASES = (*BUGS, "nobody", "nobody", "nobody")
+CASES = tuple(BUGS)
+CONTROLS = ("nobody",)  # runs in which nothing went wrong: the judge must accuse no one
 UNSEEN_CASES = tuple(UNSEEN)
 UNSEEN2_CASES = tuple(UNSEEN2)
+REVIEW_CASES = tuple(REVIEW)
 
 
 def _without_hostility(schedule: Schedule) -> Schedule:

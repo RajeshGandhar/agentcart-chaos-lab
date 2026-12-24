@@ -59,3 +59,18 @@ def test_the_timeline_names_the_party_and_cites_the_records():
     cited = judge(evidence).breaches[0].records
     assert cited and all(ref in page for ref in cited)
     assert "&lt;for&gt;" in page and "<script" not in page and page.count("<tr class=cited>") == len(cited)
+
+
+def test_the_shop_is_blamed_for_changing_a_signed_order():
+    for bug in ("shop_swaps_after_signing", "shop_shrinks_order"):
+        verdict = judge(collect(run(Schedule((Buy("p1", quantity=3),)), {bug})))
+        assert verdict.parties == {"shop"} and "Changed the order" in verdict.breaches[0].reason, bug
+
+
+def test_a_missing_request_is_not_held_against_the_provider():
+    """The shop asked twice under two keys, and one request is missing from the file."""
+    evidence = collect(run(Schedule((Buy("p1"),), (Event("lose", "p1:charge:1:r"),)), {"shop_new_key_on_retry"}))
+    asked = [r for r in evidence["records"] if r["message"].get("path") == "/charges"]
+    first = asked[0]["message"]["headers"]["signature"]
+    evidence["records"] = [r for r in evidence["records"] if r["message"]["headers"]["signature"] != first]
+    assert "psp" not in judge(evidence).parties

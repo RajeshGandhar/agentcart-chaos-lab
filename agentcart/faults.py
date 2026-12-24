@@ -13,7 +13,7 @@ import random
 from dataclasses import dataclass
 
 NETWORK = ("lose", "repeat", "delay", "reorder")
-WORLD = ("price", "stock", "skew", "short_ship", "short_mandate", "cancel")
+WORLD = ("price", "stock", "skew", "short_ship", "short_mandate", "cancel", "round")
 OPS = ("search", "create", "complete", "get", "charge", "refund", "hook", "cancel")
 
 # How often each message is hit. Weighted to where money moves.
@@ -28,6 +28,11 @@ class Event:
     kind: str
     at: str = ""  # a message label, a purchase id, or empty for "from the start"
     value: int | str = 0
+
+    @property
+    def aimed(self) -> bool:
+        """Whether it waits for one message. The others hold from the start of the run."""
+        return ":" in self.at
 
     def to_json(self) -> list:
         return [self.kind, self.at, self.value]
@@ -101,6 +106,8 @@ def world_event(rng: random.Random, kind: str, buys: tuple[Buy, ...]) -> Event:
         return Event(kind, buy.sku, rng.choice((0, 1, 2)))
     if kind == "short_mandate":
         return Event(kind, buy.id, rng.choice((1, 5, 20)))
+    if kind == "round":  # the card network takes only multiples of so many minor units
+        return Event(kind, "psp", rng.choice((5, 10, 100)))
     return Event("cancel", moment)
 
 

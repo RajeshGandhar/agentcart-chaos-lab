@@ -25,6 +25,7 @@ class Psp(Party):
         # Not required by AP2 v0.2. Off by default; its value is measured in the full run.
         self.one_mandate_one_charge = one_mandate_one_charge
         self.test_cards = test_cards  # charges without a mandate, for the conformance run only
+        self.payable_step = 1  # some card networks take only multiples of 5, 10 or 100 minor units
         self.replies: dict[str, tuple[str, Reply]] = {}
         self.charges: dict[str, dict] = {}
         self.ledger: list[dict] = []
@@ -90,7 +91,8 @@ class Psp(Party):
         closed = chain.closed
         problem = self._charge_problem(request, chain)
         if problem:
-            return Reply(402, self._declined(problem, chain.closed_ref))
+            step = {"payable_step": self.payable_step} if problem == "amount_not_payable" else {}
+            return Reply(402, self._declined(problem, chain.closed_ref) | step)
         amount, currency = body["amount"], body["currency"]
         charge_id = self.new_id("ch")
         self.paid_mandates[chain.closed_ref] = charge_id
@@ -149,6 +151,8 @@ class Psp(Party):
                 return "amount_mismatch"
         if closed["payee"]["id"] != request.sender or closed["transaction_id"] != body["transaction_id"]:
             return "mandate_scope_mismatch"
+        if body["amount"] % self.payable_step:
+            return "amount_not_payable"
         if self.one_mandate_one_charge and chain.closed_ref in self.paid_mandates:
             return "mandate_already_used"
         return None
@@ -158,8 +162,10 @@ class Psp(Party):
         charge = self.charges.get(body.get("charge_id"))
         if charge is None or charge["payee"] != request.sender:
             return Reply(404, {"error": "no_such_charge"})
-        if not 0 < body["amount"] <= charge["amount"] - charge["refunded"]:
+        left = charge["amount"] - charge["refunded"]
+        if not 0 < body["amount"] <= left:
             return Reply(422, {"error": "refund_exceeds_charge"})
+        amount = min(left, -(-body["amount"] // self.payable_step) * self.payable_step)  # rounded for the buyer
         refund_id = self.new_id("re")
         payload = {
             "status": "Success",
@@ -167,14 +173,14 @@ class Psp(Party):
             "iat": self.now(),
             "refund_id": refund_id,
             "charge_id": body["charge_id"],
-            "amount": body["amount"],
+            "amount": amount,
             "currency": charge["currency"],
         }
         signed = jws_sign(jcs(payload), self.key)
         if "psp_forgets_refund" not in self.bugs:
-            charge["refunded"] += body["amount"]
-            self._move("refund", body["charge_id"], body["amount"], charge["currency"], receipt=signed)
-        return Reply(200, {"status": "succeeded", "refund_id": refund_id, "refund_receipt": signed})
+            charge["refunded"] += amount
+            self._move("refund", body["charge_id"], amount, charge["currency"], receipt=signed)
+        return Reply(200, {"status": "succeeded", "refund_id": refund_id, "amount": amount, "refund_receipt": signed})
 
     def _move(self, kind: str, charge_id: str, amount: int, currency: str, **evidence: str) -> None:
         self.ledger.append(

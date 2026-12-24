@@ -94,7 +94,7 @@ def _say(e: dict) -> str:
     if "charge_id" in body and body.get("status") == "succeeded":
         return f"signs a receipt: charged {_money(body['amount'], body['currency'])} as {body['charge_id']}"
     if "refund_id" in body:
-        return "signs a refund receipt"
+        return f"signs a refund receipt for {body['amount']} minor units"
     if body.get("status") == "declined":
         return f"signs a refusal: {body['error']}"
     if "line_items" in body and "status" in body:

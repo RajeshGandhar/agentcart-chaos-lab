@@ -138,6 +138,16 @@ def total_of(checkout: dict) -> int:
     return next(t["amount"] for t in checkout["totals"] if t["type"] == "total")
 
 
+def signed_lines(checkout: dict) -> list[tuple[str, int, int]]:
+    """Item, quantity and price of each line."""
+    return [(line["item"]["id"], line["quantity"], total_of(line)) for line in checkout["line_items"]]
+
+
+def fair_price(checkout: dict, sent: dict[str, int]) -> int:
+    """What the units sent are worth at the signed prices, each line rounded up."""
+    return sum(-(-paid * min(sent.get(sku, 0), units) // units) for sku, units, paid in signed_lines(checkout))
+
+
 # --- UCP merchant authorization ---------------------------------------------------------
 
 

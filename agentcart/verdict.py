@@ -8,7 +8,8 @@ Principles, in the order they are applied:
   2. A record signed by X and held by Y proves that Y received it. X's own copy proves only
      that X wrote it.
   3. The bank statement says what money moved. Whoever moved or kept money has to show a
-     signed reason for it. If they cannot, the fault is theirs.
+     signed reason for it. If they cannot, the fault is theirs, unless the records that remain
+     show that the reason was signed and is only missing here.
 """
 
 from __future__ import annotations
@@ -18,7 +19,18 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from .crypto import SignatureError, jws_payload, jws_verify, sha256_b64u, verify_message
-from .mandates import Chain, MandateError, checkout_jwt, goods_of, goods_problems, payment_problems, read_chain, total_of
+from .mandates import (
+    Chain,
+    MandateError,
+    checkout_jwt,
+    fair_price,
+    goods_of,
+    goods_problems,
+    payment_problems,
+    read_chain,
+    signed_lines,
+    total_of,
+)
 
 LEEWAY_S = 30
 
@@ -162,12 +174,10 @@ class _Case:
         found = self.receipts.get(charge_id)
         return self.payment_chains.get(found[1]["reference"]) if found else None
 
-    def key_of_charge(self, charge_id: str) -> str | None:
-        """The idempotency key the provider itself tied to this charge."""
-        for key, replies in self.answers.items():
-            if any(r.body.get("charge_id") == charge_id for r in replies):
-                return key
-        return None
+    def answer_for(self, charge_id: str) -> Record | None:
+        """The provider's own reply that announced this charge. It names the request's key."""
+        found = [r for replies in self.answers.values() for r in replies if r.body.get("charge_id") == charge_id]
+        return max(found, key=lambda r: r.received, default=None)
 
     def asks_for(self, closed_ref: str) -> list[Record]:
         out = []
@@ -264,19 +274,26 @@ def _charged_twice(case: _Case, charges: list[tuple[str, Chain]]) -> list[Breach
         by_closed[chain.closed_ref].append(charge_id)
     for closed_ref, ids in by_closed.items():
         if len(ids) > 1:
-            out.append(_same_mandate_twice(case, closed_ref, ids))
+            out += _same_mandate_twice(case, closed_ref, ids)
     if len(by_closed) > 1:
         out += _two_mandates(case, {chain.closed_ref: chain for _, chain in charges})
     return out
 
 
-def _same_mandate_twice(case: _Case, closed_ref: str, ids: list[str]) -> Breach:
+def _same_mandate_twice(case: _Case, closed_ref: str, ids: list[str]) -> list[Breach]:
     asked = {a.message["headers"].get("idempotency-key"): a for a in case.asks_for(closed_ref)}
     if len(asked) >= len(ids):
         refs = tuple(a.ref for a in asked.values())
-        return Breach("shop", "charged_twice", f"Sent {len(asked)} charge requests with different keys for one mandate.", refs)
+        return [Breach("shop", "charged_twice", f"Sent {len(asked)} charge requests with different keys for one mandate.", refs)]
+    # Fewer requests than charges. The provider's replies tell whether requests are missing from the file.
+    replies = [r for r in (case.answer_for(i) for i in ids) if r]
+    if len({r.body.get("idempotency_key") for r in replies}) == len(ids):
+        if all(r.received for r in replies):
+            refs = tuple(r.ref for r in replies)
+            return [Breach("shop", "charged_twice", f"Holds the provider's answers to {len(ids)} requests with different keys.", refs)]
+        return []  # the provider's own copy of a reply proves neither side's story
     refs = tuple(r for i in ids for r in _refs(case, i))
-    return Breach("psp", "charged_twice", f"Charged {len(ids)} times on {len(asked)} request key(s).", refs)
+    return [Breach("psp", "charged_twice", f"Charged {len(ids)} times on {len(asked)} request key(s).", refs)]
 
 
 def _two_mandates(case: _Case, chains: dict[str, Chain]) -> list[Breach]:
@@ -309,8 +326,9 @@ def _outcome(case: _Case, charges: list[tuple[str, Chain]]) -> list[Breach]:
         checkout_id = case.checkout_of.get(chain.closed["transaction_id"])
         if checkout_id in confirmed and checkout_id not in served:
             served.add(checkout_id)
-            out += _goods(case.checkout_chains.get(chain.closed["transaction_id"]))
-            out += _short_delivery(case, charge_id, kept, case.orders.get(checkout_id, []))
+            signed, states = case.checkout_chains.get(chain.closed["transaction_id"]), case.orders.get(checkout_id, [])
+            out += _goods(signed) + _changed_order(signed, states)
+            out += _short_delivery(case, charge_id, kept, states, signed)
         elif kept > 0 and checkout_id not in served:
             lies = case.false_declines(chain.closed_ref)
             asks = tuple(a.ref for a in case.asks_for(chain.closed_ref)[:1])
@@ -336,15 +354,32 @@ def _goods(signed: tuple[Record, Chain] | None) -> list[Breach]:
     ]
 
 
-def _short_delivery(case: _Case, charge_id: str, kept: int, states: list[Record]) -> list[Breach]:
+def _changed_order(signed: tuple[Record, Chain] | None, states: list[Record]) -> list[Breach]:
+    """The order the shop reports must be the checkout the buyer signed."""
+    if not signed:
+        return []
+    agreed = signed_lines(jws_payload(signed[1].closed["checkout_jwt"]))
+    for state in states:
+        reported = [(x["item"]["id"], x["quantity"]["original"], total_of(x)) for x in state.body["line_items"]]
+        if reported != agreed:
+            reason = "Changed the order after the buyer had signed for other terms."
+            return [Breach("shop", "unexplained_charge", reason, (signed[0].ref, state.ref))]
+    return []
+
+
+def _short_delivery(
+    case: _Case, charge_id: str, kept: int, states: list[Record], signed: tuple[Record, Chain] | None
+) -> list[Breach]:
     shipped = [r for r in states if r.body["fulfillment"]["events"]]
     if not shipped:
         return []
     state = shipped[-1]
-    fair = 0
-    for line in state.body["line_items"]:
-        paid, units = total_of(line), line["quantity"]
-        fair += -(-paid * units["fulfilled"] // units["total"])
+    if signed:
+        sent = {x["item"]["id"]: x["quantity"]["fulfilled"] for x in state.body["line_items"]}
+        fair = fair_price(jws_payload(signed[1].closed["checkout_jwt"]), sent)
+    else:  # the signed checkout is missing: the shop's own report is the best record left
+        lines = [(total_of(x), x["quantity"]) for x in state.body["line_items"]]
+        fair = sum(-(-paid * units["fulfilled"] // units["total"]) for paid, units in lines)
     if kept <= fair:
         return []
     due = kept + case.refunded[charge_id] - fair

@@ -21,6 +21,10 @@ STORIES = {
         Schedule((Buy("p1", quantity=3),), (Event("short_ship", "rose", 1), Event("lose", "p1:refund:1:r"))),
         set(),
     ),
+    "amounts are rounded and the refund too": (
+        Schedule((Buy("p1", quantity=3),), (Event("round", "psp", 100), Event("short_ship", "rose", 1)), "KWD"),
+        set(),
+    ),
     "provider forgets the refund": (Schedule((Buy("p1", quantity=3),), (Event("short_ship", "rose", 0),)), {"psp_forgets_refund"}),
 }
 
@@ -42,10 +46,11 @@ def test_processes_agree_with_the_simulator(lab, name):
 
 
 def test_the_adapter_refuses_any_other_machine():
-    for url in ("https://example.com", "http://192.0.2.1:80", "http://no-such-host.invalid"):
+    for url in ("https://example.com", "http://192.0.2.1:80", "http://localhost.example.com", "https://127.0.0.1:1", "http:///x"):
         with pytest.raises(NotLocal):
             require_local(url)
-    require_local("http://127.0.0.1:1")
+    for url in ("http://127.0.0.1:1", "http://localhost:1", "http://[::1]:1"):
+        require_local(url)
 
 
 @pytest.fixture
@@ -67,4 +72,12 @@ def test_the_adapter_judges_a_shop_from_outside(flowers, bugs, rules):
         target = Target("t", url["shop"], "rose", card("success_token"), card("fail_token"), f"{url['psp']}/_test/ledger")
         report = check_shop(target, seed=1, stories=8)
     assert rules <= {f["rule"] for f in report.findings} and bool(report.findings) == bool(rules)
-    assert report.requests > 8
+    assert report.requests > 8 and report.orders > 0
+
+
+def test_the_adapter_says_when_no_order_was_ever_confirmed(flowers):
+    from common import storefront
+
+    with storefront(flowers) as url:
+        report = check_shop(Target("t", url["shop"], "rose", card("wrong"), card("fail_token")), seed=1, stories=3)
+    assert report.orders == 0 and report.findings == []

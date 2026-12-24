@@ -31,8 +31,9 @@ def broken_rules(schedule: Schedule, bugs: Iterable[str] = (), **options) -> set
 @dataclass
 class Tally:
     schedules: int = 0
-    fired: int = 0  # schedules in which every fault met its message
-    some_fired: int = 0
+    aimed: int = 0  # schedules with at least one fault that waits for a message
+    all_met: int = 0  # of those: every such fault met its message
+    some_met: int = 0  # of those: at least one did
     violations: Counter = field(default_factory=Counter)
     outcomes: Counter = field(default_factory=Counter)
     kinds: Counter = field(default_factory=Counter)
@@ -41,8 +42,9 @@ class Tally:
 
     def add(self, other: Tally) -> None:
         self.schedules += other.schedules
-        self.fired += other.fired
-        self.some_fired += other.some_fired
+        self.aimed += other.aimed
+        self.all_met += other.all_met
+        self.some_met += other.some_met
         for name in ("violations", "outcomes", "kinds"):
             getattr(self, name).update(getattr(other, name))
         self.digests |= other.digests
@@ -58,8 +60,10 @@ def _explore_chunk(job: tuple) -> Tally:
         found = {v.rule for v in check_world(world)}
         tally.schedules += 1
         tally.digests.add(schedule.digest())
-        tally.fired += len(world.fired) == len(schedule.events)
-        tally.some_fired += bool(world.fired)
+        aimed = {i for i, e in enumerate(schedule.events) if e.aimed}
+        tally.aimed += bool(aimed)
+        tally.all_met += bool(aimed) and aimed <= world.fired
+        tally.some_met += bool(aimed & world.fired)
         tally.kinds.update(schedule.events[i].kind for i in world.fired)
         tally.outcomes.update(p.status for p in world.agent.purchases.values())
         tally.violations.update(found)
@@ -68,9 +72,11 @@ def _explore_chunk(job: tuple) -> Tally:
     return tally
 
 
-def explore(seed: int, count: int, bugs: frozenset[str] = frozenset(), *, small: bool = True) -> Tally:
-    """Run the exhaustive small schedules first, then random ones, up to `count` in total."""
-    n_small = min(count, len(small_schedules())) if small else 0
+def explore(seed: int, count: int, bugs: frozenset[str] = frozenset()) -> Tally:
+    """Run `count` schedules from the seed. A large search also spends part of them on every small
+    schedule there is. A short one does not: they hold message faults only and would crowd out the rest."""
+    n_small = len(small_schedules())
+    n_small = n_small if count >= 5 * n_small else 0
     jobs = [(seed, i, min(i + CHUNK, n_small), bugs, True) for i in range(0, n_small, CHUNK)]
     jobs += [(seed, i, min(i + CHUNK, count - n_small), bugs, False) for i in range(0, count - n_small, CHUNK)]
     total = Tally()

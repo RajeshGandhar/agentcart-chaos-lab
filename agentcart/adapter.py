@@ -13,7 +13,6 @@ from __future__ import annotations
 import argparse
 import json
 import random
-import socket
 import sys
 import threading
 import uuid
@@ -40,14 +39,17 @@ class NotLocal(ValueError):
 
 
 def require_local(url: str) -> None:
-    """Refuse any address that is not loopback. There is no switch to turn this off."""
-    host = urlsplit(url).hostname
+    """Refuse any address that is not loopback. There is no switch to turn this off.
+
+    Names are not looked up, because a name can point here now and somewhere else a moment later.
+    """
+    parts = urlsplit(url)
     try:
-        found = {info[4][0] for info in socket.getaddrinfo(host, None)} if host else set()
-    except OSError:
-        found = set()
-    if not found or not all(ip_address(a.split("%")[0]).is_loopback for a in found):
-        raise NotLocal(f"{url} is not a loopback address. Run a local copy of the shop and check that.")
+        local = parts.hostname == "localhost" or ip_address(parts.hostname or "").is_loopback
+    except ValueError:
+        local = False
+    if parts.scheme != "http" or not local:
+        raise NotLocal(f"{url} is not http://localhost or a loopback address. Run a local copy of the shop and check that.")
 
 
 @dataclass
@@ -70,6 +72,7 @@ class Report:
     ucp_version: str
     stories: int = 0
     requests: int = 0
+    orders: int = 0  # stories in which the shop confirmed an order
     sees_ledger: bool = False
     findings: list[dict] = field(default_factory=list)
 
@@ -77,6 +80,7 @@ class Report:
 class Checker:
     def __init__(self, target: Target) -> None:
         self.target, self.requests, self._count = target, 0, threading.Lock()
+        self.got_order = False  # in the last story played
         profile = self._send("GET", f"{target.url}/.well-known/ucp", None, {})[1]
         self.version = profile["ucp"]["version"]
         service = next(s for s in profile["ucp"]["services"]["dev.ucp.shopping"] if s["transport"] == "rest")
@@ -173,6 +177,7 @@ class Checker:
         final = self.ask("GET", path)[1]
         said = [r for _, status, r in replies if status == 200] + [final]
         orders = {r["order"]["id"]: r for r in said if (r.get("order") or {}).get("id")}
+        self.got_order = bool(orders)
         quotes = {_total(quote)} | {_total(r) for kind, status, r in replies if kind == "edit" and status == 200}
         found: dict[str, str] = {}
         if len(orders) > 1:
@@ -224,7 +229,9 @@ def check_shop(target: Target, seed: int = 1, stories: int = 60) -> Report:
     try:
         for index in range(stories):
             story = random_story(random.Random(f"adapter/{seed}/{index}"))
-            for rule, seen in checker.play(story).items():
+            broken = checker.play(story)
+            report.orders += checker.got_order
+            for rule, seen in broken.items():
                 if rule in {f["rule"] for f in report.findings}:
                     continue
                 # Steps at the same moment depend on timing, so a smaller story gets three tries.
@@ -252,6 +259,9 @@ def main() -> int:
         return 2
     report = check_shop(target, args.seed, args.stories)
     print(json.dumps(report.__dict__, indent=2))
+    if not report.orders:
+        print("No order was ever confirmed, so this run proves nothing. Check `item` and `good_card`.", file=sys.stderr)
+        return 3
     return 1 if report.findings else 0
 
 

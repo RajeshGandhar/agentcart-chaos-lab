@@ -4,6 +4,7 @@ from __future__ import annotations
 
 # Decimal places per ISO 4217. The amounts themselves are always whole minor units.
 MINOR_DIGITS = {"JPY": 0, "USD": 2, "INR": 2, "KWD": 3}
+RATES = {"USD": 1_000, "JPY": 150_000, "INR": 85_000, "KWD": 307}  # invented, per 1,000 US dollars
 
 DISCOUNTS = {"10OFF": ("percentage", 10), "WELCOME20": ("percentage", 20), "FIXED500": ("fixed", 500)}
 
@@ -32,13 +33,25 @@ def applied_discounts(subtotal: int, codes: list[str]) -> list[tuple[str, int]]:
     return out
 
 
-def price_lines(wanted: list[tuple[str, int]], prices: list[int], codes: list[str]) -> tuple[list[dict], list[dict]]:
-    """Return priced lines and checkout totals. `charged` is what a line really costs the buyer."""
+def convert(usd_cents: int, currency: str) -> int:
+    """A price in another currency, rounded half up to that currency's own minor unit."""
+    top = usd_cents * RATES[currency] * 10 ** MINOR_DIGITS[currency]
+    return (2 * top + 100_000) // 200_000
+
+
+def price_lines(
+    wanted: list[tuple[str, int]], prices: list[int], codes: list[str], step: int = 1
+) -> tuple[list[dict], list[dict]]:
+    """Return priced lines and checkout totals. `charged` is what a line really costs the buyer.
+
+    The total is rounded down to a multiple of `step`, and the lines share what that takes off.
+    """
     gross = [price * quantity for (_, quantity), price in zip(wanted, prices, strict=True)]
     subtotal = sum(gross)
     discount = sum(cut for _, cut in applied_discounts(subtotal, codes))
+    rounding = (subtotal - discount) % step
     lines = []
-    for (sku, quantity), price, line_gross, cut in zip(wanted, prices, gross, split(discount, gross), strict=True):
+    for (sku, quantity), price, line_gross, cut in zip(wanted, prices, gross, split(discount + rounding, gross), strict=True):
         totals = [{"type": "subtotal", "amount": line_gross}]
         if cut:
             totals.append({"type": "items_discount", "amount": -cut})
@@ -47,7 +60,9 @@ def price_lines(wanted: list[tuple[str, int]], prices: list[int], codes: list[st
     totals = [{"type": "subtotal", "amount": subtotal}]
     if discount:
         totals.append({"type": "items_discount", "amount": -discount})
-    totals.append({"type": "total", "amount": subtotal - discount})
+    if rounding:
+        totals.append({"type": "rounding", "display_text": "Rounded down to a payable amount", "amount": -rounding})
+    totals.append({"type": "total", "amount": subtotal - discount - rounding})
     return lines, totals
 
 

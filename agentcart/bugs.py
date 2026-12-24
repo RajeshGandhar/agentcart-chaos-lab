@@ -40,5 +40,13 @@ UNSEEN2: dict[str, str] = {
 }
 
 
+# Found by a review: the rules and the judge used to miss these. They were fixed with these two in
+# view, so a score on them says nothing about unseen misbehaviour.
+REVIEW: dict[str, str] = {
+    "shop_swaps_after_signing": "The shop replaces the goods in the order after the buyer has signed and paid.",
+    "shop_shrinks_order": "The shop rewrites a paid order to one unit at the full price.",
+}
+
+
 def owner(bug: str) -> str:
     return bug.split("_", 1)[0]

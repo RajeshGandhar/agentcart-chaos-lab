@@ -252,6 +252,8 @@ class Host:
             self.spawn(party.change_of_mind(at), at)
         elif kind == "skew":
             party.skew_s += value
+        elif kind == "round":
+            party.payable_step = value
         elif kind == "short_ship":
             party.short_ship[at] = value
         elif kind == "hostile":

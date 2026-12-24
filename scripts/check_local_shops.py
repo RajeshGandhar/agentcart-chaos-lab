@@ -67,7 +67,7 @@ def main() -> int:
         reports = [asdict(job.result()) for job in jobs]
     save("adapter.json", {"samples_commit": git("-C", str(samples), "rev-parse", "HEAD"), "reports": reports})
     for r in reports:
-        print(f"{r['target']}: {r['stories']} stories, {r['requests']} requests")
+        print(f"{r['target']}: {r['stories']} stories, {r['orders']} with an order, {r['requests']} requests")
         for f in r["findings"]:
             print("   ", f["rule"], "|", f["seen"], "|", f["events"], "events", f["story"]["events"])
     return 0

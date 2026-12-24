@@ -1,6 +1,6 @@
 """Score the judge on generated disputes and save the result with the judge's own hash.
 
-    python scripts/score_judge.py LABEL {planted|unseen1|unseen2} SEED COUNT
+    python scripts/score_judge.py LABEL {planted|unseen1|unseen2|review|controls} SEED COUNT
 """
 
 import hashlib
@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from agentcart import disputes
 from agentcart.explore import WORKERS
 
-SETS = {"planted": "CASES", "unseen1": "UNSEEN_CASES", "unseen2": "UNSEEN2_CASES"}
+SETS = {"planted": "CASES", "unseen1": "UNSEEN_CASES", "unseen2": "UNSEEN2_CASES", "review": "REVIEW_CASES", "controls": "CONTROLS"}
 
 
 def score(which: str, seed: int, count: int) -> dict:

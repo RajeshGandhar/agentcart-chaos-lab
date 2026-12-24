@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .crypto import SignatureError, jws_payload, jws_verify
-from .mandates import Chain, MandateError, goods_of, goods_problems, payment_problems, read_chain
+from .mandates import Chain, MandateError, fair_price, goods_of, goods_problems, payment_problems, read_chain, signed_lines
 from .runtime import LEEWAY_S
 
 RULES = {
@@ -62,7 +62,8 @@ def check(ledger: list[dict], orders: list[dict], jwks: dict[str, dict]) -> list
         if match is None:
             continue
         del unclaimed[match]
-        found += _goods(order, jwks) + _delivery(order, by_id[match]["amount"] - refunds.get(match, 0))
+        signed = jws_payload(read_chain(order["checkout_mandate"], jwks["user"]).closed["checkout_jwt"])
+        found += _goods(order, signed, jwks) + _delivery(order, signed, by_id[match]["amount"] - refunds.get(match, 0))
     for charge_id in unclaimed:
         kept = by_id[charge_id]["amount"] - refunds.get(charge_id, 0)
         if kept > 0:
@@ -89,17 +90,18 @@ def _record(charge: dict, chain: Chain, jwks: dict) -> list[Violation]:
     return []
 
 
-def _goods(order: dict, jwks: dict) -> list[Violation]:
-    """The buyer's signed request must cover the goods in the paid order."""
-    chain = read_chain(order["checkout_mandate"], jwks["user"])
-    problems = goods_problems(chain, goods_of(jws_payload(chain.closed["checkout_jwt"])))
+def _goods(order: dict, signed: dict, jwks: dict) -> list[Violation]:
+    """The buyer's request must cover the signed goods, and the order must be for exactly those."""
+    problems = goods_problems(read_chain(order["checkout_mandate"], jwks["user"]), goods_of(signed))
+    if [(x["sku"], x["quantity"], x["charged"]) for x in order["lines"]] != signed_lines(signed):
+        problems.append("the order is not what was signed")
     return [Violation("unexplained_charge", f"{order['id']}: {problems[0]}")] if problems else []
 
 
-def _delivery(order: dict, kept: int) -> list[Violation]:
-    """The shop keeps the price of what it sent, give or take less than one minor unit a line."""
+def _delivery(order: dict, signed: dict, kept: int) -> list[Violation]:
+    """The shop keeps the signed price of what it sent, give or take less than one minor unit a line."""
     sent = {s["sku"]: s["quantity"] for s in order["shipped"]}
-    fair = sum(-(-line["charged"] * sent.get(line["sku"], 0) // line["quantity"]) for line in order["lines"])
+    fair = fair_price(signed, sent)
     if kept > fair:
         return [Violation("payment_without_order", f"{order['id']} keeps {kept} for goods worth {fair}")]
     return []

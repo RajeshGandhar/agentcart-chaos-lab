@@ -13,7 +13,7 @@ from .net import control, free_ports
 from .rules import Violation, check
 from .sim import PARTY_NAMES, intents_of
 
-IMMEDIATE = {"skew": None, "short_ship": "shop", "hostile": "shop"}
+IMMEDIATE = {"skew": None, "short_ship": "shop", "hostile": "shop", "round": "psp"}
 
 
 @dataclass
