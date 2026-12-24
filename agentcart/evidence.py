@@ -9,20 +9,21 @@ from __future__ import annotations
 import json
 import random
 
+from .runtime import Party
 
-def collect(world) -> dict:  # noqa: ANN001 - a sim.World or net.Lab
-    records = []
-    for holder, party in world.parties.items():
-        for number, (direction, message) in enumerate(party.journal):
-            wire = message.wire
-            records.append(
-                {
-                    "holder": holder,
-                    "number": number,
-                    "direction": direction,
-                    "message": {**wire, "headers": dict(wire["headers"]), "body": wire["body"].decode()},
-                }
-            )
+
+def records_of(holder: str, party: Party) -> list[dict]:
+    """What one party can hand over: every signed message it sent or received, in its own order."""
+    out = []
+    for number, (direction, message) in enumerate(party.journal):
+        wire = message.wire
+        copy = {**wire, "headers": dict(wire["headers"]), "body": wire["body"].decode()}
+        out.append({"holder": holder, "number": number, "direction": direction, "message": copy})
+    return out
+
+
+def collect(world) -> dict:  # noqa: ANN001 - a sim.World
+    records = [r for holder, party in world.parties.items() for r in records_of(holder, party)]
     return {"statement": world.psp.statement(), "records": records, "keys": world.psp.jwks}
 
 
