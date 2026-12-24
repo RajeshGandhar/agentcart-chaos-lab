@@ -84,7 +84,7 @@ class Message:
     there, so the signature is the same bytes whenever it is made.
     """
 
-    __slots__ = ("sender", "to", "op", "trace", "created", "_wire", "_key", "_signed")
+    __slots__ = ("_key", "_signed", "_wire", "created", "op", "sender", "to", "trace")
 
     def __init__(self, sender: str, to: str, op: str, trace: str, created: int, wire: dict, key: Key | None):
         self.sender, self.to, self.op, self.trace, self.created = sender, to, op, trace, created

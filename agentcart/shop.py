@@ -7,6 +7,7 @@ from typing import Any
 
 from .crypto import SignatureError, jws_payload, jws_verify, sha256_b64u
 from .mandates import (
+    MERCHANT,
     MandateError,
     authorize_checkout,
     check_time,
@@ -268,7 +269,9 @@ class Shop(Party):
             checkout["order"] = {"id": session["order"], "permalink_url": f"{self.base_url}/orders/{session['order']}"}
         if not ap2:
             return checkout
-        signed = authorize_checkout(checkout, self.key)
+        # UCP's checkout does not name its merchant. AP2 adds the field, and its SDK needs it to check
+        # the buyer's "allowed merchants" limit.
+        signed = authorize_checkout({**checkout, "merchant": MERCHANT}, self.key)
         if session.get("receipt"):
             signed["ap2"]["checkout_receipt"] = session["receipt"]
         if session.get("payment_receipt"):

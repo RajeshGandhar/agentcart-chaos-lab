@@ -14,6 +14,8 @@ from typing import Any
 
 from .crypto import Key, SignatureError, b64u, jcs, jws_sign, jws_verify, sha256_b64u, unb64u
 
+MERCHANT = {"id": "shop", "name": "Reference Shop", "website": "https://shop.test"}
+
 
 class MandateError(ValueError):
     """A mandate is unusable. `code` is the UCP or AP2 error code."""

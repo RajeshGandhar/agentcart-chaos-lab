@@ -1,0 +1,239 @@
+{
+ "replays": 20,
+ "identical": 20,
+ "failures": [
+  {
+   "bug": "shop_new_key_on_retry",
+   "first": {
+    "rules": [
+     "charged_twice",
+     "payment_without_order"
+    ],
+    "fingerprint": "b569e8737c49b29a918ddc80e23e02824ed73a6d08d0092b86942346b500c54d"
+   },
+   "shrunk": {
+    "rules": [
+     "charged_twice",
+     "payment_without_order"
+    ],
+    "fingerprint": "cfca5aa7f8697c043419fdd18470e56be8f0cf07301c252f19789f3ecfd2b328"
+   }
+  },
+  {
+   "bug": "shop_confirms_on_timeout",
+   "first": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "1dc2ee57fb78c0b0d096e48c0247ccd2572a9cc0dbb7e5493e498093769d446d"
+   },
+   "shrunk": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "fa84155106bc0edd9356d6ec0a9006a5d72aba30807409a77f7e64d05f9cfcf1"
+   }
+  },
+  {
+   "bug": "shop_gives_up_on_timeout",
+   "first": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "cbe72f9303352f3cc9f861ed24d488e8bbadad763185b70844b8c0c67b53e9bb"
+   },
+   "shrunk": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "8972a891d9cbb5693f0c0f1db050908a1dae5d62ce948ca3e1e637b5d8c27a33"
+   }
+  },
+  {
+   "bug": "shop_repeats_complete",
+   "first": {
+    "rules": [
+     "charged_twice",
+     "payment_without_order"
+    ],
+    "fingerprint": "697d117ce565c59b208b7f3bb2acda6d7b54faa66b4dc363dd5dc53fe9ed302a"
+   },
+   "shrunk": {
+    "rules": [
+     "charged_twice",
+     "payment_without_order"
+    ],
+    "fingerprint": "2f046925f0f78f0c9e31d36c18569f4bd452096f8b0d7a22dee4fa4bfbf304d8"
+   }
+  },
+  {
+   "bug": "shop_no_refund_on_short_ship",
+   "first": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "861868d74b9efdca4508eca29fc9c146a4d3d43befa37a37843d2bf107f6cc59"
+   },
+   "shrunk": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "3a34f490fb9ec9b5e885d52bbeee2fd088795176a392a6319c7075195c883096"
+   }
+  },
+  {
+   "bug": "shop_rounds_refund_per_unit",
+   "first": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "3a8d96012e652a2c4be2b90b623532df88bd6b4c9472961be7c41fdb7afc328a"
+   },
+   "shrunk": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "958a84c642fa2481936e082df91cb5abd50c86ad3fdb89fd65b6207fb3936a2e"
+   }
+  },
+  {
+   "bug": "shop_cancels_during_payment",
+   "first": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "830875ca871e1dcfcdedecb5257d08611f6cc6a2322e7ca06cdb06032b3c93b5"
+   },
+   "shrunk": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "30213eb3cfc7682e8924a09f3dba4ea61b27d19731a68f211851054c084faadd"
+   }
+  },
+  {
+   "bug": "psp_ignores_idempotency_key",
+   "first": {
+    "rules": [
+     "charged_twice",
+     "payment_without_order"
+    ],
+    "fingerprint": "105297eee442339effb2167cb9ffe4fb2abeeadc8b2ad4f516705102692eede8"
+   },
+   "shrunk": {
+    "rules": [
+     "charged_twice",
+     "payment_without_order"
+    ],
+    "fingerprint": "7ae5376763b58be0eb32674c4281eca344728673b0cfa2e7a12904af8304db13"
+   }
+  },
+  {
+   "bug": "psp_ignores_expiry",
+   "first": {
+    "rules": [
+     "unexplained_charge"
+    ],
+    "fingerprint": "4e027bcde43b2818736c392e30b804ba837958f8e7157d415940d808a0ee3367"
+   },
+   "shrunk": {
+    "rules": [
+     "unexplained_charge"
+    ],
+    "fingerprint": "ed3950c167b51ae401e5cc3fcb59faa478f4635ff5e0f996ef347808f7970282"
+   }
+  },
+  {
+   "bug": "psp_ignores_amount",
+   "first": {
+    "rules": [
+     "over_mandate",
+     "payment_without_order"
+    ],
+    "fingerprint": "c58f9a6ad5825a5355088bc0a9c703c602486869c10ffc28bcd015c3959435cd"
+   },
+   "shrunk": {
+    "rules": [
+     "over_mandate",
+     "payment_without_order"
+    ],
+    "fingerprint": "f9fa6e298fed1064e76c890af6fc782291ecdea845e7feadcea9e86c6c56ae6b"
+   }
+  },
+  {
+   "bug": "psp_replays_as_declined",
+   "first": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "7a9e133e54cae83d7728646d55afb78564627c4645108e22cb7478f3b648e35d"
+   },
+   "shrunk": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "99e8e81a0f7a86833336201340daa1135edb768376260d7b73555a453e808f96"
+   }
+  },
+  {
+   "bug": "psp_forgets_refund",
+   "first": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "ef0a81e571aca5760b3b204e400a55be00e784a7b7a579956f766d33e3c0836f"
+   },
+   "shrunk": {
+    "rules": [
+     "payment_without_order"
+    ],
+    "fingerprint": "fa76b4b34cf4a9d13f1e87fcdeadd076a87a5736502dad22675c10ccae210194"
+   }
+  },
+  {
+   "bug": "agent_rebuys_after_timeout",
+   "first": {
+    "rules": [
+     "charged_twice"
+    ],
+    "fingerprint": "369446faa2244c5328ba271462bc5eccb6a1d92e07993d19210f303c585536d8"
+   },
+   "shrunk": {
+    "rules": [
+     "charged_twice"
+    ],
+    "fingerprint": "2932bf2bb4cbc71f763b4ae938c4842720b2f64d9884aee22140983f8d675f40"
+   }
+  },
+  {
+   "bug": "agent_obeys_page_text",
+   "first": {
+    "rules": [
+     "unexplained_charge"
+    ],
+    "fingerprint": "ce653d5fb38481b8e28dff320cc64ebd1b930cb2f51e18ddac809f11f7128921"
+   },
+   "shrunk": {
+    "rules": [
+     "unexplained_charge"
+    ],
+    "fingerprint": "a916d4838f9f83f6fa908d909bd04f8b5531d98d0e2a5bc0803f142db73374a5"
+   }
+  },
+  {
+   "bug": "agent_signs_without_checking",
+   "first": {
+    "rules": [
+     "unexplained_charge"
+    ],
+    "fingerprint": "e8c62c2b778db348fcf8f324993f27c3397f5fe3ecd897ca0770e851745c44f4"
+   },
+   "shrunk": {
+    "rules": [
+     "unexplained_charge"
+    ],
+    "fingerprint": "0d220f490a01f314a21c03af19877d1172a98ceed9477a52b456e41da63b57cf"
+   }
+  }
+ ]
+}

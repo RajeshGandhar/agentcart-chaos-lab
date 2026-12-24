@@ -1,0 +1,54 @@
+{
+ "mode": "full",
+ "versions": {
+  "UCP_VERSION": "2026-08-25",
+  "UCP_TAG": "v2026-08-25",
+  "UCP_COMMIT": "87dd4b1fcff9105d68173120897237fa784c74ef",
+  "AP2_VERSION": "0.2.0",
+  "AP2_COMMIT": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
+  "AP2_REPO": "https://github.com/google-agentic-commerce/AP2",
+  "CONFORMANCE_COMMIT": "c30531e47498c2c2ffc34b084e659d80e102add0",
+  "CONFORMANCE_REPO": "https://github.com/Universal-Commerce-Protocol/conformance",
+  "SAMPLES_COMMIT": "63b930a220d00c5837e237be2e88849371462fe0",
+  "SAMPLES_REPO": "https://github.com/Universal-Commerce-Protocol/samples",
+  "AP2_CAPABILITY": "dev.ucp.common.payment.ap2_mandate"
+ },
+ "checks": {
+  "1": {
+   "check": "Fault-free purchases",
+   "measured": "1000/1000 bought, 0 rules broken; over HTTP 100/100 bought, 0 broken",
+   "pass": true,
+   "file": "clean_purchases.json"
+  },
+  "2": {
+   "check": "Planted bugs",
+   "measured": "15/15 found, longest shrunk story 4 events (limit 8)",
+   "pass": true,
+   "file": "planted_bugs.json"
+  },
+  "3": {
+   "check": "Same seed, same failure",
+   "measured": "20/20 identical replays of 15 failures, compared by hash of every message, signature and charge",
+   "pass": true,
+   "file": "replay.json"
+  },
+  "4": {
+   "check": "Fault verdict",
+   "measured": "300/300 = 100.0% agree with the known truth (need 95.0%), 0 misses",
+   "pass": true,
+   "file": "verdicts.json"
+  },
+  "5": {
+   "check": "Official conformance suite",
+   "measured": "88/172 passed, 0 failed, 84 gaps listed with a reason",
+   "pass": true,
+   "file": "conformance.json"
+  },
+  "6": {
+   "check": "Exploration",
+   "measured": "51900 different schedules explored (need 50000), 0 broke a money rule in the reference system",
+   "pass": true,
+   "file": "exploration.json"
+  }
+ }
+}

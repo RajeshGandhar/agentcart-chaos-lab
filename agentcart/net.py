@@ -31,11 +31,14 @@ TRACE, SECRET = "x-chaos-trace", "x-chaos-secret"
 LAB_SECRET = "local-lab"  # guards test routes against stray local requests; not a credential
 FOREVER_MS = 90_000
 
+SIGNED_HEADERS = ("ucp-agent", "idempotency-key", "content-digest", "content-type", "signature-input", "signature")
+
 
 def send(url: str, method: str, body: bytes, headers: dict[str, str], timeout: float) -> tuple[int, dict, bytes] | None:
     """One HTTP exchange. None if the peer does not answer in time or closes the connection."""
     parts = urlsplit(url)
-    connection = http.client.HTTPConnection("127.0.0.1" if parts.hostname == "localhost" else parts.hostname, parts.port, timeout=max(timeout, 0.001))
+    host = "127.0.0.1" if parts.hostname == "localhost" else parts.hostname  # skips a slow IPv6 attempt
+    connection = http.client.HTTPConnection(host, parts.port, timeout=max(timeout, 0.001))
     try:
         connection.request(method, parts.path or "/", body or None, headers)
         response = connection.getresponse()
@@ -189,7 +192,7 @@ class Host:
     def serve(self, method: str, path: str, headers: dict, body: bytes) -> tuple[int, dict, bytes] | None:
         if path.startswith("/_test/"):
             return self.control(path, headers, body)
-        wire_headers = {k: headers[k] for k in ("ucp-agent", "idempotency-key", "content-digest", "content-type", "signature-input", "signature") if k in headers}  # fmt: skip
+        wire_headers = {k: headers[k] for k in SIGNED_HEADERS if k in headers}
         wire = {"method": method, "authority": f"{self.name}.test", "path": path, "headers": wire_headers, "body": body}
         try:
             sender, _ = verify_message(wire, self.party.jwks)

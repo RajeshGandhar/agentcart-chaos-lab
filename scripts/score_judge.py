@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from agentcart import disputes  # noqa: E402
-from agentcart.explore import WORKERS  # noqa: E402
+from agentcart import disputes
+from agentcart.explore import WORKERS
 
 SETS = {"planted": "CASES", "unseen1": "UNSEEN_CASES", "unseen2": "UNSEEN2_CASES"}
 

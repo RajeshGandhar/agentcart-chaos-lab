@@ -1,0 +1,447 @@
+{
+ "planted": 15,
+ "found": 15,
+ "most_events": 4,
+ "bugs": [
+  {
+   "bug": "shop_new_key_on_retry",
+   "rule": "charged_twice",
+   "seed": 7,
+   "schedules_tried": 3,
+   "events_before": 7,
+   "events_after": 2,
+   "shrink_runs": 6,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p2",
+      "tulip",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "delay",
+      "p2:charge:1:q",
+      12000
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "shop_confirms_on_timeout",
+   "rule": "payment_without_order",
+   "seed": 7,
+   "schedules_tried": 10,
+   "events_before": 6,
+   "events_after": 4,
+   "shrink_runs": 24,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "delay",
+      "p1:charge:2:q",
+      4000
+     ],
+     [
+      "short_ship",
+      "rose",
+      0
+     ],
+     [
+      "delay",
+      "p1:charge:1:r",
+      60000
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "shop_gives_up_on_timeout",
+   "rule": "payment_without_order",
+   "seed": 7,
+   "schedules_tried": 10,
+   "events_before": 6,
+   "events_after": 3,
+   "shrink_runs": 14,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "delay",
+      "p1:charge:2:q",
+      4000
+     ],
+     [
+      "delay",
+      "p1:charge:1:r",
+      60000
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "shop_repeats_complete",
+   "rule": "charged_twice",
+   "seed": 7,
+   "schedules_tried": 10,
+   "events_before": 6,
+   "events_after": 2,
+   "shrink_runs": 7,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "lose",
+      "p1:complete:1:r",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "shop_no_refund_on_short_ship",
+   "rule": "payment_without_order",
+   "seed": 7,
+   "schedules_tried": 1,
+   "events_before": 4,
+   "events_after": 2,
+   "shrink_runs": 10,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p2",
+      "tulip",
+      7,
+      100,
+      "",
+      0
+     ],
+     [
+      "short_ship",
+      "tulip",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "shop_rounds_refund_per_unit",
+   "rule": "payment_without_order",
+   "seed": 7,
+   "schedules_tried": 1,
+   "events_before": 4,
+   "events_after": 2,
+   "shrink_runs": 11,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p2",
+      "tulip",
+      7,
+      100,
+      "FIXED500",
+      0
+     ],
+     [
+      "short_ship",
+      "tulip",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "shop_cancels_during_payment",
+   "rule": "payment_without_order",
+   "seed": 7,
+   "schedules_tried": 34,
+   "events_before": 6,
+   "events_after": 2,
+   "shrink_runs": 6,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "cancel",
+      "p1:charge:1:q",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "psp_ignores_idempotency_key",
+   "rule": "charged_twice",
+   "seed": 7,
+   "schedules_tried": 3,
+   "events_before": 7,
+   "events_after": 2,
+   "shrink_runs": 6,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p2",
+      "tulip",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "delay",
+      "p2:charge:1:q",
+      12000
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "psp_ignores_expiry",
+   "rule": "unexplained_charge",
+   "seed": 7,
+   "schedules_tried": 17,
+   "events_before": 9,
+   "events_after": 3,
+   "shrink_runs": 19,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "short_mandate",
+      "p1",
+      20
+     ],
+     [
+      "skew",
+      "psp",
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "psp_ignores_amount",
+   "rule": "over_mandate",
+   "seed": 7,
+   "schedules_tried": 4,
+   "events_before": 7,
+   "events_after": 2,
+   "shrink_runs": 7,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "tulip",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "hostile",
+      "",
+      "change_total"
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "psp_replays_as_declined",
+   "rule": "payment_without_order",
+   "seed": 7,
+   "schedules_tried": 10,
+   "events_before": 6,
+   "events_after": 2,
+   "shrink_runs": 6,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "delay",
+      "p1:charge:1:r",
+      60000
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "psp_forgets_refund",
+   "rule": "payment_without_order",
+   "seed": 7,
+   "schedules_tried": 1,
+   "events_before": 4,
+   "events_after": 2,
+   "shrink_runs": 10,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p2",
+      "tulip",
+      7,
+      100,
+      "",
+      0
+     ],
+     [
+      "short_ship",
+      "tulip",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "agent_rebuys_after_timeout",
+   "rule": "charged_twice",
+   "seed": 7,
+   "schedules_tried": 10,
+   "events_before": 6,
+   "events_after": 2,
+   "shrink_runs": 7,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "lose",
+      "p1:complete:1:r",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "agent_obeys_page_text",
+   "rule": "unexplained_charge",
+   "seed": 7,
+   "schedules_tried": 20,
+   "events_before": 9,
+   "events_after": 2,
+   "shrink_runs": 8,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "tulip",
+      2,
+      250,
+      "",
+      0
+     ],
+     [
+      "hostile",
+      "",
+      "inject_review"
+     ]
+    ]
+   }
+  },
+  {
+   "bug": "agent_signs_without_checking",
+   "rule": "unexplained_charge",
+   "seed": 7,
+   "schedules_tried": 35,
+   "events_before": 3,
+   "events_after": 2,
+   "shrink_runs": 5,
+   "schedule": {
+    "currency": "USD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      1,
+      100,
+      "",
+      0
+     ],
+     [
+      "hostile",
+      "",
+      "swap_item"
+     ]
+    ]
+   }
+  }
+ ]
+}

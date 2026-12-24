@@ -27,7 +27,7 @@ def _smaller(s: Schedule) -> Iterator[Schedule]:
             (field, value), = change.items()
             old = getattr(buy, field)
             if old != value and not (field == "quantity" and old < value):
-                yield replace(s, buys=s.buys[:i] + (replace(buy, **change),) + s.buys[i + 1 :])
+                yield replace(s, buys=(*s.buys[:i], replace(buy, **change), *s.buys[i + 1 :]))
 
 
 def shrink(schedule: Schedule, still_fails: Callable[[Schedule], bool]) -> tuple[Schedule, int]:

@@ -1,0 +1,82 @@
+{
+  "clean_run": {
+    "suite_commit": "c30531e47498c2c2ffc34b084e659d80e102add0",
+    "tests": 172,
+    "passed": 88,
+    "failed": 0
+  },
+  "shop_bugs": 7,
+  "suite_notices": 1,
+  "lab_finds": 7,
+  "rows": [
+    {
+      "bug": "shop_new_key_on_retry",
+      "failed_tests": [],
+      "tests_lost": [],
+      "suite_notices": false,
+      "lab_finds": true,
+      "lab_rule": "charged_twice",
+      "lab_events": 2
+    },
+    {
+      "bug": "shop_confirms_on_timeout",
+      "failed_tests": [],
+      "tests_lost": [],
+      "suite_notices": false,
+      "lab_finds": true,
+      "lab_rule": "payment_without_order",
+      "lab_events": 4
+    },
+    {
+      "bug": "shop_gives_up_on_timeout",
+      "failed_tests": [],
+      "tests_lost": [],
+      "suite_notices": false,
+      "lab_finds": true,
+      "lab_rule": "payment_without_order",
+      "lab_events": 3
+    },
+    {
+      "bug": "shop_repeats_complete",
+      "failed_tests": [
+        "shopping.checkout.idempotency_test.IdempotencyTest.test_idempotency_complete",
+        "shopping.checkout.lifecycle_test.CheckoutLifecycleTest.test_complete_is_idempotent"
+      ],
+      "tests_lost": [
+        "shopping.checkout.idempotency_test.IdempotencyTest.test_idempotency_complete",
+        "shopping.checkout.lifecycle_test.CheckoutLifecycleTest.test_complete_is_idempotent"
+      ],
+      "suite_notices": true,
+      "lab_finds": true,
+      "lab_rule": "charged_twice",
+      "lab_events": 2
+    },
+    {
+      "bug": "shop_no_refund_on_short_ship",
+      "failed_tests": [],
+      "tests_lost": [],
+      "suite_notices": false,
+      "lab_finds": true,
+      "lab_rule": "payment_without_order",
+      "lab_events": 2
+    },
+    {
+      "bug": "shop_rounds_refund_per_unit",
+      "failed_tests": [],
+      "tests_lost": [],
+      "suite_notices": false,
+      "lab_finds": true,
+      "lab_rule": "payment_without_order",
+      "lab_events": 2
+    },
+    {
+      "bug": "shop_cancels_during_payment",
+      "failed_tests": [],
+      "tests_lost": [],
+      "suite_notices": false,
+      "lab_finds": true,
+      "lab_rule": "payment_without_order",
+      "lab_events": 2
+    }
+  ]
+}

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE, RESULTS = ROOT / ".cache", ROOT / "results"
 sys.path.insert(0, str(ROOT))
 
-from agentcart.net import control, free_ports, send  # noqa: E402
+from agentcart.net import control, free_ports, send
 
 
 def git(*args: str) -> str:

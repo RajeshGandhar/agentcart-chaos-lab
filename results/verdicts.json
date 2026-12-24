@@ -1,0 +1,43 @@
+{
+ "seed": 9001,
+ "disputes": 300,
+ "agree": 300,
+ "agreement_pct": 100.0,
+ "by_evidence": {
+  "complete": [
+   84,
+   84
+  ],
+  "withheld": [
+   72,
+   72
+  ],
+  "forged": [
+   72,
+   72
+  ],
+  "gaps": [
+   72,
+   72
+  ]
+ },
+ "cases": {
+  "shop_new_key_on_retry": 17,
+  "shop_confirms_on_timeout": 17,
+  "shop_gives_up_on_timeout": 17,
+  "shop_repeats_complete": 17,
+  "shop_no_refund_on_short_ship": 17,
+  "shop_rounds_refund_per_unit": 17,
+  "shop_cancels_during_payment": 17,
+  "psp_ignores_idempotency_key": 17,
+  "psp_ignores_expiry": 17,
+  "psp_ignores_amount": 17,
+  "psp_replays_as_declined": 17,
+  "psp_forgets_refund": 17,
+  "agent_rebuys_after_timeout": 16,
+  "agent_obeys_page_text": 16,
+  "agent_signs_without_checking": 16,
+  "nobody": 48
+ },
+ "misses": []
+}

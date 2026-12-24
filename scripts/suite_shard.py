@@ -11,13 +11,13 @@ from pathlib import Path
 
 suite, out, *options = sys.argv[1:]
 sys.path.insert(0, suite)
-import runner  # noqa: E402 - the suite's own runner
+import runner
 
 results = []
 run = unittest.TextTestRunner.run
 
 
-def remember(self, test):  # noqa: ANN001, ANN201
+def remember(self, test):  # noqa: ANN001
     results.append(run(self, test))
     return results[-1]
 

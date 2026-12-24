@@ -1,0 +1,28 @@
+{
+ "seed": 1,
+ "schedules": 52000,
+ "distinct": 51900,
+ "reference_failures": 0,
+ "every_fault_met_a_message": 19420,
+ "at_least_one_fault_met_a_message": 50347,
+ "faults_delivered": {
+  "skew": 21314,
+  "short_ship": 21074,
+  "short_mandate": 18297,
+  "price": 18211,
+  "stock": 17246,
+  "cancel": 17052,
+  "hostile": 12288,
+  "delay": 10659,
+  "lose": 9969,
+  "reorder": 9580,
+  "repeat": 9561
+ },
+ "purchase_outcomes": {
+  "bought": 55332,
+  "rejected": 13704,
+  "refused_by_agent": 7011,
+  "canceled": 594
+ },
+ "failures": []
+}

@@ -14,6 +14,7 @@ from typing import Any
 
 from .crypto import SignatureError, jws_verify, make_key, sha256_b64u
 from .mandates import (
+    MERCHANT,
     MandateError,
     checkout_jwt,
     close_mandate,
@@ -92,7 +93,7 @@ class Agent(Party):
 
     def open_mandates(self, intent: Intent) -> tuple[str, str]:
         """Ask the buyer, through the trusted surface, to sign what they want."""
-        now, shop = self.now(), {"id": "shop", "name": "Reference Shop", "website": "https://shop.test"}
+        now, shop = self.now(), MERCHANT
         checkout = {
             "vct": "mandate.checkout.open.1",
             "constraints": [

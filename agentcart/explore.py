@@ -92,7 +92,7 @@ def find_and_shrink(job: tuple[int, str, int]) -> dict | None:
         if not rules or broken_rules(schedule):
             continue
         rule = sorted(rules)[0]
-        small, runs = shrink(schedule, lambda s: rule in broken_rules(s, {bug}) and not broken_rules(s))
+        small, runs = shrink(schedule, lambda s, r=rule: r in broken_rules(s, {bug}) and not broken_rules(s))
         return {
             "bug": bug,
             "rule": rule,

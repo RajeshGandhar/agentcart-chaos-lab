@@ -32,7 +32,7 @@ class Outcome:
 class Lab:
     """Use as a context manager: the processes stop when it ends."""
 
-    def __init__(self, speed: float = 10.0) -> None:
+    def __init__(self, speed: float = 5.0) -> None:
         self.speed = speed
         self.processes: list[subprocess.Popen] = []
 

@@ -176,10 +176,8 @@ class Storefront(Shop):
     # --- payment and order ---------------------------------------------------------------------
 
     def _checked_attempt(self, request: Request, session: dict, repeat: bool) -> dict:
-        if request.ap2:
-            attempt = super()._checked_attempt(request, session, repeat)
-        else:
-            attempt = self._card_attempt(request.body, session)
+        ap2 = request.ap2
+        attempt = super()._checked_attempt(request, session, repeat) if ap2 else self._card_attempt(request.body, session)
         if self._chosen(session) is None:
             raise MandateError("missing", "Choose a shipping address and a delivery option.")
         return attempt
