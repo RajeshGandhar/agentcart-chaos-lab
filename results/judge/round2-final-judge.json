@@ -1,11 +1,11 @@
 {
  "label": "round2-final-judge",
- "judge_sha256": "50433ca3bf55c5e5",
+ "judge_sha256": "7735c36eb4b03674",
  "set": "unseen2",
  "seed": 102,
  "disputes": 200,
- "agree": 159,
- "agreement_pct": 79.5,
+ "agree": 160,
+ "agreement_pct": 80.0,
  "by_case": {
   "shop_refund_gives_up": [
    40,
@@ -16,7 +16,7 @@
    40
   ],
   "psp_declines_then_charges": [
-   39,
+   40,
    40
   ],
   "psp_charges_at_random_key": [
@@ -34,7 +34,7 @@
    50
   ],
   "withheld": [
-   39,
+   40,
    50
   ],
   "forged": [
@@ -266,21 +266,6 @@
    ],
    "verdict": [],
    "reasons": []
-  },
-  {
-   "index": 107,
-   "case": "psp_declines_then_charges",
-   "evidence": "withheld",
-   "truth": [
-    "psp",
-    "shop"
-   ],
-   "verdict": [
-    "psp"
-   ],
-   "reasons": [
-    "psp: The provider shows no signed mandate for ch_1."
-   ]
   },
   {
    "index": 111,

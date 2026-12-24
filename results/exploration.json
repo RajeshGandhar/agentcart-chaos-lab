@@ -1,28 +1,31 @@
 {
  "seed": 1,
  "schedules": 52000,
- "distinct": 51900,
+ "distinct": 51886,
  "reference_failures": 0,
- "every_fault_met_a_message": 19420,
- "at_least_one_fault_met_a_message": 50347,
+ "with_a_message_fault": 46826,
+ "every_message_fault_met_its_message": 16427,
+ "at_least_one_met_its_message": 39217,
+ "kinds_never_delivered": [],
  "faults_delivered": {
-  "skew": 21314,
-  "short_ship": 21074,
-  "short_mandate": 18297,
-  "price": 18211,
-  "stock": 17246,
-  "cancel": 17052,
-  "hostile": 12288,
-  "delay": 10659,
-  "lose": 9969,
-  "reorder": 9580,
-  "repeat": 9561
+  "short_ship": 19868,
+  "skew": 19367,
+  "price": 17037,
+  "short_mandate": 16781,
+  "round": 16065,
+  "cancel": 15887,
+  "stock": 15847,
+  "hostile": 12202,
+  "delay": 9942,
+  "lose": 9272,
+  "repeat": 9105,
+  "reorder": 9023
  },
  "purchase_outcomes": {
-  "bought": 55332,
-  "rejected": 13704,
-  "refused_by_agent": 7011,
-  "canceled": 594
+  "bought": 54689,
+  "rejected": 13914,
+  "refused_by_agent": 6979,
+  "canceled": 1059
  },
  "failures": []
 }

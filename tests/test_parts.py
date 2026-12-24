@@ -159,7 +159,8 @@ def test_prices_round_to_the_minor_unit_of_the_currency():
 
 @pytest.mark.parametrize("currency", ["USD", "JPY", "KWD", "INR"])
 def test_an_amount_the_network_cannot_take_is_rounded_down_and_signed_again(currency):
-    world = run(Schedule((Buy("p1", quantity=3, discount="10OFF"),), (Event("round", "psp", 100), Event("short_ship", "rose", 1)), currency))
+    faults = (Event("round", "psp", 100), Event("short_ship", "rose", 1))
+    world = run(Schedule((Buy("p1", quantity=3, discount="10OFF"),), faults, currency))
     charge, refund = world.psp.ledger
     assert world.agent.purchases["p1"].status == "bought" and check_world(world) == []
     assert charge["amount"] % 100 == 0 == refund["amount"] % 100

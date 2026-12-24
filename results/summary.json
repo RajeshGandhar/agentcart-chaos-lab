@@ -4,6 +4,7 @@
   "UCP_VERSION": "2026-08-25",
   "UCP_TAG": "v2026-08-25",
   "UCP_COMMIT": "87dd4b1fcff9105d68173120897237fa784c74ef",
+  "UCP_REPO": "https://github.com/Universal-Commerce-Protocol/ucp",
   "AP2_VERSION": "0.2.0",
   "AP2_COMMIT": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
   "AP2_REPO": "https://github.com/google-agentic-commerce/AP2",
@@ -34,7 +35,7 @@
   },
   "4": {
    "check": "Fault verdict",
-   "measured": "300/300 = 100.0% agree with the known truth (need 95.0%), 0 misses",
+   "measured": "298/300 = 99.33% agree with the known truth (need 95.0%), 2 misses; 0 of 100 faultless runs blamed on someone\n       miss: psp_ignores_expiry, forged evidence, truth ['psp', 'shop'], verdict ['psp']\n       miss: psp_ignores_idempotency_key, gaps evidence, truth ['psp'], verdict ['psp', 'shop']",
    "pass": true,
    "file": "verdicts.json"
   },
@@ -46,7 +47,7 @@
   },
   "6": {
    "check": "Exploration",
-   "measured": "51900 different schedules explored (need 50000), 0 broke a money rule in the reference system",
+   "measured": "51886 different schedules explored (need 50000), 0 broke a money rule in the reference system; fault kinds never delivered: none",
    "pass": true,
    "file": "exploration.json"
   }

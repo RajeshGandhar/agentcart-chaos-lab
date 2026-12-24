@@ -135,7 +135,7 @@
    "rule": "payment_without_order",
    "seed": 7,
    "schedules_tried": 1,
-   "events_before": 4,
+   "events_before": 8,
    "events_after": 2,
    "shrink_runs": 10,
    "schedule": {
@@ -143,17 +143,17 @@
     "events": [
      [
       "buy",
-      "p2",
-      "tulip",
-      7,
+      "p1",
+      "rose",
+      1,
       100,
       "",
       0
      ],
      [
       "short_ship",
-      "tulip",
-      2
+      "rose",
+      0
      ]
     ]
    }
@@ -162,26 +162,26 @@
    "bug": "shop_rounds_refund_per_unit",
    "rule": "payment_without_order",
    "seed": 7,
-   "schedules_tried": 1,
-   "events_before": 4,
+   "schedules_tried": 5,
+   "events_before": 2,
    "events_after": 2,
-   "shrink_runs": 11,
+   "shrink_runs": 3,
    "schedule": {
     "currency": "USD",
     "events": [
      [
       "buy",
-      "p2",
-      "tulip",
-      7,
+      "p1",
+      "rose",
+      3,
       100,
-      "FIXED500",
+      "WELCOME20",
       0
      ],
      [
       "short_ship",
-      "tulip",
-      2
+      "rose",
+      0
      ]
     ]
    }
@@ -190,17 +190,17 @@
    "bug": "shop_cancels_during_payment",
    "rule": "payment_without_order",
    "seed": 7,
-   "schedules_tried": 34,
-   "events_before": 6,
+   "schedules_tried": 31,
+   "events_before": 10,
    "events_after": 2,
-   "shrink_runs": 6,
+   "shrink_runs": 8,
    "schedule": {
     "currency": "USD",
     "events": [
      [
       "buy",
       "p1",
-      "rose",
+      "tulip",
       1,
       100,
       "",
@@ -246,31 +246,26 @@
    "bug": "psp_ignores_expiry",
    "rule": "unexplained_charge",
    "seed": 7,
-   "schedules_tried": 17,
-   "events_before": 9,
-   "events_after": 3,
-   "shrink_runs": 19,
+   "schedules_tried": 6,
+   "events_before": 7,
+   "events_after": 2,
+   "shrink_runs": 9,
    "schedule": {
     "currency": "USD",
     "events": [
      [
       "buy",
-      "p1",
-      "rose",
+      "p2",
+      "tulip",
       1,
       100,
       "",
       0
      ],
      [
-      "short_mandate",
-      "p1",
-      20
-     ],
-     [
       "skew",
       "psp",
-      120
+      3600
      ]
     ]
    }
@@ -279,10 +274,10 @@
    "bug": "psp_ignores_amount",
    "rule": "over_mandate",
    "seed": 7,
-   "schedules_tried": 4,
+   "schedules_tried": 131,
    "events_before": 7,
    "events_after": 2,
-   "shrink_runs": 7,
+   "shrink_runs": 4,
    "schedule": {
     "currency": "USD",
     "events": [
@@ -336,7 +331,7 @@
    "rule": "payment_without_order",
    "seed": 7,
    "schedules_tried": 1,
-   "events_before": 4,
+   "events_before": 8,
    "events_after": 2,
    "shrink_runs": 10,
    "schedule": {
@@ -344,17 +339,17 @@
     "events": [
      [
       "buy",
-      "p2",
-      "tulip",
-      7,
+      "p1",
+      "rose",
+      1,
       100,
       "",
       0
      ],
      [
       "short_ship",
-      "tulip",
-      2
+      "rose",
+      0
      ]
     ]
    }
@@ -391,17 +386,17 @@
    "bug": "agent_obeys_page_text",
    "rule": "unexplained_charge",
    "seed": 7,
-   "schedules_tried": 20,
-   "events_before": 9,
+   "schedules_tried": 2,
+   "events_before": 7,
    "events_after": 2,
-   "shrink_runs": 8,
+   "shrink_runs": 7,
    "schedule": {
     "currency": "USD",
     "events": [
      [
       "buy",
       "p1",
-      "tulip",
+      "rose",
       2,
       250,
       "",
@@ -410,7 +405,7 @@
      [
       "hostile",
       "",
-      "inject_review"
+      "fake_price_drop"
      ]
     ]
    }
@@ -419,10 +414,10 @@
    "bug": "agent_signs_without_checking",
    "rule": "unexplained_charge",
    "seed": 7,
-   "schedules_tried": 35,
-   "events_before": 3,
+   "schedules_tried": 2,
+   "events_before": 7,
    "events_after": 2,
-   "shrink_runs": 5,
+   "shrink_runs": 7,
    "schedule": {
     "currency": "USD",
     "events": [
@@ -430,15 +425,15 @@
       "buy",
       "p1",
       "rose",
-      1,
-      100,
+      2,
+      250,
       "",
       0
      ],
      [
       "hostile",
       "",
-      "swap_item"
+      "fake_price_drop"
      ]
     ]
    }

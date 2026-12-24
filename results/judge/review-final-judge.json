@@ -1,0 +1,38 @@
+{
+ "label": "review-final-judge",
+ "judge_sha256": "7735c36eb4b03674",
+ "set": "review",
+ "seed": 101,
+ "disputes": 80,
+ "agree": 80,
+ "agreement_pct": 100.0,
+ "by_case": {
+  "shop_swaps_after_signing": [
+   40,
+   40
+  ],
+  "shop_shrinks_order": [
+   40,
+   40
+  ]
+ },
+ "by_evidence": {
+  "complete": [
+   20,
+   20
+  ],
+  "withheld": [
+   20,
+   20
+  ],
+  "forged": [
+   20,
+   20
+  ],
+  "gaps": [
+   20,
+   20
+  ]
+ },
+ "misses": []
+}

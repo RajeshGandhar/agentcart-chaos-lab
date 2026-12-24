@@ -6,6 +6,7 @@
       "ucp_version": "2026-08-25",
       "stories": 60,
       "requests": 552,
+      "orders": 40,
       "sees_ledger": true,
       "findings": []
     },
@@ -13,7 +14,8 @@
       "target": "reference shop with shop_repeats_complete",
       "ucp_version": "2026-08-25",
       "stories": 60,
-      "requests": 882,
+      "requests": 940,
+      "orders": 44,
       "sees_ledger": true,
       "findings": [
         {
@@ -49,7 +51,7 @@
         {
           "rule": "payment_without_order",
           "seen": "the checkout is canceled and its order still stands",
-          "story_number": 41,
+          "story_number": 30,
           "events": 4,
           "story": {
             "currency": "USD",
@@ -64,19 +66,19 @@
                 0
               ],
               [
-                "pay",
-                "",
-                "next"
-              ],
-              [
                 "bad_card",
                 "",
-                "next"
+                "same moment"
+              ],
+              [
+                "pay",
+                "",
+                "same moment"
               ],
               [
                 "cancel",
                 "",
-                "same moment"
+                "next"
               ]
             ]
           }
@@ -87,7 +89,8 @@
       "target": "official UCP sample shop (Python)",
       "ucp_version": "2026-04-08",
       "stories": 60,
-      "requests": 494,
+      "requests": 495,
+      "orders": 43,
       "sees_ledger": false,
       "findings": []
     }

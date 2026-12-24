@@ -26,14 +26,17 @@ def test_readme_numbers_match_the_result_files():
         f"{bugs['found']} of {bugs['planted']}, longest shrunk story {bugs['most_events']} events",
         f"{replay['identical']} of {replay['replays']} identical",
         f"{verdicts['agree']} of {verdicts['disputes']} disputes ({verdicts['agreement_pct']}%)",
+        f"{verdicts['false_accusations']} of {verdicts['controls']} faultless runs",
         f"{suite['passed']} passed, {suite['failed']} failed, {len(suite['gaps'])} not run",
         f"{search['distinct']} different ones, {search['reference_failures']} broke a rule",
-        f"In {search['schedules']:,} schedules, only {search['every_fault_met_a_message']} had every fault",
+        f"Of {search['schedules']:,} schedules, {search['with_a_message_fault']} aim a fault",
+        f"In {search['at_least_one_met_its_message']} at least one of those messages came",
+        f"in {search['every_message_fault_met_its_message']} all of them did",
         f"**{first['agreement_pct']:.1f}%** ([{first['disputes']} disputes]",
         f"**{second['agreement_pct']:.1f}%**",
         f"[{second['disputes']} disputes]",
         f"({two_orders[0]} of {two_orders[1]} in",
-        f"it played {sample['stories']} stories and found no broken rule",
+        f"it played {sample['stories']} stories, {sample['orders']} of which ended in an order, and found no broken rule",
     ]
     assert sample["findings"] == [] and versus["shop_bugs"] == versus["lab_finds"] == 7
     assert load("model_eval.json")["status"] == "not run"

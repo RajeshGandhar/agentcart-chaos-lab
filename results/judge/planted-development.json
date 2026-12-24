@@ -1,108 +1,105 @@
 {
  "label": "planted-development",
- "judge_sha256": "a776b64de6075b40",
+ "judge_sha256": "7735c36eb4b03674",
  "set": "planted",
  "seed": 101,
- "disputes": 288,
- "agree": 287,
- "agreement_pct": 99.65,
+ "disputes": 300,
+ "agree": 299,
+ "agreement_pct": 99.67,
  "by_case": {
   "shop_new_key_on_retry": [
-   15,
-   16
+   20,
+   20
   ],
   "shop_confirms_on_timeout": [
-   16,
-   16
+   20,
+   20
   ],
   "shop_gives_up_on_timeout": [
-   16,
-   16
+   20,
+   20
   ],
   "shop_repeats_complete": [
-   16,
-   16
+   20,
+   20
   ],
   "shop_no_refund_on_short_ship": [
-   16,
-   16
+   20,
+   20
   ],
   "shop_rounds_refund_per_unit": [
-   16,
-   16
+   20,
+   20
   ],
   "shop_cancels_during_payment": [
-   16,
-   16
+   20,
+   20
   ],
   "psp_ignores_idempotency_key": [
-   16,
-   16
+   20,
+   20
   ],
   "psp_ignores_expiry": [
-   16,
-   16
+   20,
+   20
   ],
   "psp_ignores_amount": [
-   16,
-   16
+   20,
+   20
   ],
   "psp_replays_as_declined": [
-   16,
-   16
+   19,
+   20
   ],
   "psp_forgets_refund": [
-   16,
-   16
+   20,
+   20
   ],
   "agent_rebuys_after_timeout": [
-   16,
-   16
+   20,
+   20
   ],
   "agent_obeys_page_text": [
-   16,
-   16
+   20,
+   20
   ],
   "agent_signs_without_checking": [
-   16,
-   16
-  ],
-  "nobody": [
-   48,
-   48
+   20,
+   20
   ]
  },
  "by_evidence": {
   "complete": [
-   72,
-   72
+   75,
+   75
   ],
   "withheld": [
-   72,
-   72
+   75,
+   75
   ],
   "forged": [
-   72,
-   72
+   74,
+   75
   ],
   "gaps": [
-   71,
-   72
+   75,
+   75
   ]
  },
  "misses": [
   {
-   "index": 198,
-   "case": "shop_new_key_on_retry",
-   "evidence": "gaps",
+   "index": 160,
+   "case": "psp_replays_as_declined",
+   "evidence": "forged",
    "truth": [
+    "psp",
     "shop"
    ],
    "verdict": [
     "psp"
    ],
    "reasons": [
-    "psp: Charged 2 times on 1 request key(s)."
+    "psp: The provider shows no signed mandate for ch_2."
    ]
   }
  ]

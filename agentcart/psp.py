@@ -25,7 +25,7 @@ class Psp(Party):
         # Not required by AP2 v0.2. Off by default; its value is measured in the full run.
         self.one_mandate_one_charge = one_mandate_one_charge
         self.test_cards = test_cards  # charges without a mandate, for the conformance run only
-        self.payable_step = 1  # some card networks take only multiples of 5, 10 or 100 minor units
+        self.payable_step = 1  # some currencies can only be charged in multiples of 5, 10 or 100 minor units
         self.replies: dict[str, tuple[str, Reply]] = {}
         self.charges: dict[str, dict] = {}
         self.ledger: list[dict] = []

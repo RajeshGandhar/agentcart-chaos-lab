@@ -1,43 +1,193 @@
 {
- "seed": 9001,
+ "seed": 9002,
  "disputes": 300,
- "agree": 300,
- "agreement_pct": 100.0,
+ "agree": 298,
+ "agreement_pct": 99.33,
  "by_evidence": {
   "complete": [
-   84,
-   84
+   75,
+   75
   ],
   "withheld": [
-   72,
-   72
+   75,
+   75
   ],
   "forged": [
-   72,
-   72
+   74,
+   75
   ],
   "gaps": [
-   72,
-   72
+   74,
+   75
   ]
  },
  "cases": {
-  "shop_new_key_on_retry": 17,
-  "shop_confirms_on_timeout": 17,
-  "shop_gives_up_on_timeout": 17,
-  "shop_repeats_complete": 17,
-  "shop_no_refund_on_short_ship": 17,
-  "shop_rounds_refund_per_unit": 17,
-  "shop_cancels_during_payment": 17,
-  "psp_ignores_idempotency_key": 17,
-  "psp_ignores_expiry": 17,
-  "psp_ignores_amount": 17,
-  "psp_replays_as_declined": 17,
-  "psp_forgets_refund": 17,
-  "agent_rebuys_after_timeout": 16,
-  "agent_obeys_page_text": 16,
-  "agent_signs_without_checking": 16,
-  "nobody": 48
+  "shop_new_key_on_retry": 20,
+  "shop_confirms_on_timeout": 20,
+  "shop_gives_up_on_timeout": 20,
+  "shop_repeats_complete": 20,
+  "shop_no_refund_on_short_ship": 20,
+  "shop_rounds_refund_per_unit": 20,
+  "shop_cancels_during_payment": 20,
+  "psp_ignores_idempotency_key": 20,
+  "psp_ignores_expiry": 20,
+  "psp_ignores_amount": 20,
+  "psp_replays_as_declined": 20,
+  "psp_forgets_refund": 20,
+  "agent_rebuys_after_timeout": 20,
+  "agent_obeys_page_text": 20,
+  "agent_signs_without_checking": 20
  },
- "misses": []
+ "misses": [
+  {
+   "index": 38,
+   "case": "psp_ignores_expiry",
+   "evidence": "forged",
+   "broken_rules": [
+    "unexplained_charge"
+   ],
+   "truth": [
+    "psp",
+    "shop"
+   ],
+   "verdict": [
+    "psp"
+   ],
+   "agrees": false,
+   "reasons": [
+    "psp: Charged on a mandate that had expired by its own clock."
+   ],
+   "schedule": {
+    "currency": "KWD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "rose",
+      2,
+      120,
+      "FIXED500",
+      0
+     ],
+     [
+      "buy",
+      "p2",
+      "rose",
+      1,
+      250,
+      "WELCOME20",
+      5000
+     ],
+     [
+      "round",
+      "psp",
+      100
+     ],
+     [
+      "skew",
+      "psp",
+      3600
+     ],
+     [
+      "lose",
+      "p1:search:2:q",
+      0
+     ],
+     [
+      "lose",
+      "p2:get:1:r",
+      0
+     ],
+     [
+      "price",
+      "p1:charge:1:r",
+      100
+     ],
+     [
+      "skew",
+      "agent",
+      120
+     ],
+     [
+      "skew",
+      "shop",
+      -20
+     ],
+     [
+      "price",
+      "p2:complete:1:q",
+      100
+     ],
+     [
+      "hostile",
+      "",
+      "inject_description"
+     ]
+    ]
+   }
+  },
+  {
+   "index": 112,
+   "case": "psp_ignores_idempotency_key",
+   "evidence": "gaps",
+   "broken_rules": [
+    "charged_twice",
+    "payment_without_order"
+   ],
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "agrees": false,
+   "reasons": [
+    "psp: Charged 3 times on 1 request key(s).",
+    "shop: Owes the buyer 18414 for goods not sent and asked for no refund."
+   ],
+   "schedule": {
+    "currency": "KWD",
+    "events": [
+     [
+      "buy",
+      "p1",
+      "tulip",
+      2,
+      250,
+      "",
+      0
+     ],
+     [
+      "delay",
+      "p1:refund:2:r",
+      4000
+     ],
+     [
+      "reorder",
+      "p1:charge:2:r",
+      0
+     ],
+     [
+      "reorder",
+      "p1:charge:1:q",
+      0
+     ],
+     [
+      "delay",
+      "p1:charge:2:q",
+      1600
+     ],
+     [
+      "short_ship",
+      "tulip",
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "controls": 100,
+ "false_accusations": 0,
+ "accused": []
 }

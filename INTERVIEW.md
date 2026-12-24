@@ -25,7 +25,7 @@ sirf signed records dekh kar batata hai ki galti kiski thi.
 2. **Fault ko label se pakadna, time se nahi.** Agar fault "500 ms par" hota, to ek event hatate hi sab khisak jata aur shrinking toot jati. Label ka matlab event hatane ke baad bhi wahi rehta hai.
 3. **"Sach" kaise define karein?** Truth counterfactual hai: us party ko theek kar do; agar failure gayab ho gaya to galti uski thi. Judge ko yeh kabhi nahi dikhta.
 4. **Apni copy saboot nahi hai.** Shop ke paas apna signed refund request hai, iska matlab sirf itna ki usne likha. Provider ko mila ya nahi, yeh tab pata chalta hai jab provider ke paas bhi woh record ho. Yeh galti pehle judge mein thi; naye bugs ne pakdi.
-5. **100% par rukna nahi.** 300 mein 300 sahi aaya, par woh unhi 15 bugs par tha jinke saath judge bana. Isliye judge ke baad naye bugs likhe. Pehla score 85.7% aur 70.0% aaya. Dono README mein hain.
+5. **Achhe score par rukna nahi.** 300 mein 298 sahi aaya, par woh unhi 15 bugs par tha jinke saath judge bana. Isliye judge ke baad naye bugs likhe. Pehla score 85.7% aur 70.0% aaya. Dono README mein hain.
 
 ## Das sawaal aur jawab
 
@@ -48,10 +48,10 @@ Time virtual hai, randomness seed se aati hai, signature ka nonce fixed hai (RFC
 Usko ek JSON file milti hai. Ek test uske imports dekhta hai: simulator, rules aur ledger tak uski pahunch nahi hai. Kabhi evidence chhupaya jata hai, kabhi badla jata hai, kabhi records gayab hote hain.
 
 **7. Judge kahan fail hota hai?**
-Jab shop ek payment par do orders bana le aur pehle ke baare mein kisi ko na bataye. Koi signed record hi nahi hai, to judge kisi ka naam nahi leta. 40 mein 0. Andaza lagane se score badhta, par galat hota.
+Do jagah. Pehli: records kho jayein to galat party ka naam aa sakta hai. 300 mein 2 misses hain, aur ek mein begunaah shop ka naam bhi aaya. Doosri: jab shop ek payment par do orders bana le aur pehle ke baare mein kisi ko na bataye. Koi signed record hi nahi hai, to judge kisi ka naam nahi leta. 40 mein 0. Andaza lagane se score badhta, par galat hota.
 
 **8. Mandate ko sirf ek baar use karne do, to problem khatam?**
-Nahi, maine naapa. 15 mein se koi bug poori tarah harmless nahi hua. Repeat wala bug 148 se 7 failures par aaya, par refund wale bugs par koi asar nahi. File: `results/single_use.json`.
+Nahi, maine naapa. 15 mein se koi bug poori tarah harmless nahi hua. Repeat wala bug 115 se 4 failures par aaya, par refund wale bugs par koi asar nahi. File: `results/single_use.json`.
 
 **9. Conformance suite mein 172 mein sirf 88 kyun?**
 0 fail hue. 84 chale hi nahi, zyada tar isliye ki shop cart, account linking, payment terms ya MCP offer nahi karta. Har ek ka reason `results/conformance.json` mein hai. Yeh bhi bolna: suite hamara AP2 part test nahi karta; uske liye official AP2 SDK use kiya.
@@ -63,8 +63,8 @@ Abhi early hai. aiscan.site ke survey mein 30 stores mein se 21 ke paas UCP prof
 
 Pehle ek normal run dikhao: `python -m agentcart explore --count 3000`. Result: 0 broke a money rule. Har change ke baad `git checkout agentcart` se wapas lao.
 
-1. **Shop ko jaldi haar maanne do.** `agentcart/shop.py` mein `BACKGROUND_TRIES = 30` ko `1` karo aur wahi command chalao. Ab refund ya payment ka jawab kho jaye to shop bhool jata hai. Mere run mein 3000 mein se 78 schedules fail hue.
-2. **Provider ko strict banao.** `python -m agentcart explore --count 3000 --bug shop_new_key_on_retry` chalao: 490 failures, `charged_twice` ke saath. Phir `agentcart/psp.py` mein `one_mandate_one_charge: bool = False` ko `True` karo. `charged_twice` zero ho
-   jata hai, par 364 failures bachte hain: paisa gaya, order nahi mila. Yahi point hai: ek guard kaafi nahi.
+1. **Shop ko jaldi haar maanne do.** `agentcart/shop.py` mein `BACKGROUND_TRIES = 30` ko `1` karo aur wahi command chalao. Ab refund ya payment ka jawab kho jaye to shop bhool jata hai. Mere run mein 3000 mein se 8 schedules fail hue.
+2. **Provider ko strict banao.** `python -m agentcart explore --count 3000 --bug shop_new_key_on_retry` chalao: 241 failures, `charged_twice` ke saath. Phir `agentcart/psp.py` mein `one_mandate_one_charge: bool = False` ko `True` karo. `charged_twice` zero ho
+   jata hai, par 178 failures bachte hain: paisa gaya, order nahi mila. Yahi point hai: ek guard kaafi nahi.
 3. **Judge ko bhola banao.** `agentcart/verdict.py` mein `record.received |= item["holder"] != signer` ko `record.received = True` karo, yaani apni copy ko bhi saboot maan lo. `python scripts/score_judge.py demo unseen2 102 100` ka score 80 se 70 par aa jata hai.
    Baad mein `results/judge/demo.json` delete kar dena.

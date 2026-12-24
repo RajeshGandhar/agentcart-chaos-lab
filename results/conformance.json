@@ -6,7 +6,7 @@
  "failed": 0,
  "skipped": 82,
  "not_applicable": 2,
- "seconds": 75.0,
+ "seconds": 77.6,
  "failures": {},
  "gaps": {
   "common.identity_linking.identity_linking_test.IdentityLinkingTest.test_authorization_server_metadata_declares_scopes_and_auth": "capability: 'dev.ucp.common.identity_linking' (min_version: any)",

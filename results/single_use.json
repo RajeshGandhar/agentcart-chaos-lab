@@ -10,8 +10,8 @@
     },
     {
       "bug": "shop_new_key_on_retry",
-      "failures": 150,
-      "failures_single_use": 89
+      "failures": 121,
+      "failures_single_use": 83
     },
     {
       "bug": "shop_confirms_on_timeout",
@@ -25,63 +25,63 @@
     },
     {
       "bug": "shop_repeats_complete",
-      "failures": 148,
-      "failures_single_use": 7
+      "failures": 115,
+      "failures_single_use": 4
     },
     {
       "bug": "shop_no_refund_on_short_ship",
-      "failures": 326,
-      "failures_single_use": 326
+      "failures": 284,
+      "failures_single_use": 284
     },
     {
       "bug": "shop_rounds_refund_per_unit",
-      "failures": 73,
-      "failures_single_use": 73
+      "failures": 74,
+      "failures_single_use": 74
     },
     {
       "bug": "shop_cancels_during_payment",
-      "failures": 153,
-      "failures_single_use": 153
+      "failures": 121,
+      "failures_single_use": 121
     },
     {
       "bug": "psp_ignores_idempotency_key",
-      "failures": 231,
-      "failures_single_use": 92
+      "failures": 180,
+      "failures_single_use": 85
     },
     {
       "bug": "psp_ignores_expiry",
-      "failures": 25,
-      "failures_single_use": 25
+      "failures": 23,
+      "failures_single_use": 23
     },
     {
       "bug": "psp_ignores_amount",
-      "failures": 70,
-      "failures_single_use": 70
+      "failures": 48,
+      "failures_single_use": 48
     },
     {
       "bug": "psp_replays_as_declined",
-      "failures": 92,
-      "failures_single_use": 92
+      "failures": 85,
+      "failures_single_use": 85
     },
     {
       "bug": "psp_forgets_refund",
-      "failures": 326,
-      "failures_single_use": 326
+      "failures": 284,
+      "failures_single_use": 284
     },
     {
       "bug": "agent_rebuys_after_timeout",
-      "failures": 76,
-      "failures_single_use": 76
+      "failures": 55,
+      "failures_single_use": 55
     },
     {
       "bug": "agent_obeys_page_text",
-      "failures": 105,
-      "failures_single_use": 105
+      "failures": 100,
+      "failures_single_use": 100
     },
     {
       "bug": "agent_signs_without_checking",
-      "failures": 87,
-      "failures_single_use": 87
+      "failures": 95,
+      "failures_single_use": 95
     }
   ]
 }

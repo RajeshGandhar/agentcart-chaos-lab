@@ -9,7 +9,7 @@
      "charged_twice",
      "payment_without_order"
     ],
-    "fingerprint": "b569e8737c49b29a918ddc80e23e02824ed73a6d08d0092b86942346b500c54d"
+    "fingerprint": "8dd6eb9dfc5b93c391c8e3fabd07470a6465809019c43ef853a4b8809ff34041"
    },
    "shrunk": {
     "rules": [
@@ -25,7 +25,7 @@
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "1dc2ee57fb78c0b0d096e48c0247ccd2572a9cc0dbb7e5493e498093769d446d"
+    "fingerprint": "d08f90df09a18c2f1bdd9dc2584a8c990c4130d9c10d613cb4ba1639cacd19ac"
    },
    "shrunk": {
     "rules": [
@@ -40,7 +40,7 @@
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "cbe72f9303352f3cc9f861ed24d488e8bbadad763185b70844b8c0c67b53e9bb"
+    "fingerprint": "d33c4d330eb2aaa5d3922bd4329e9603c4f5e3b20b866c48eb397e2d9655bcd6"
    },
    "shrunk": {
     "rules": [
@@ -56,7 +56,7 @@
      "charged_twice",
      "payment_without_order"
     ],
-    "fingerprint": "697d117ce565c59b208b7f3bb2acda6d7b54faa66b4dc363dd5dc53fe9ed302a"
+    "fingerprint": "f4344ab8f4c94dc04b231a49d2d1da0036175dbb80e6d8cbaad8099e70a2b489"
    },
    "shrunk": {
     "rules": [
@@ -72,13 +72,13 @@
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "861868d74b9efdca4508eca29fc9c146a4d3d43befa37a37843d2bf107f6cc59"
+    "fingerprint": "b08207b9f4d9d9c1097d1e9998ff46a374d312d2894006b947bcccc6ba3ef741"
    },
    "shrunk": {
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "3a34f490fb9ec9b5e885d52bbeee2fd088795176a392a6319c7075195c883096"
+    "fingerprint": "d7cdd3e6655623fa0fe4416cd9400b9e61e7dd6cfd6d569f0b8a0f0e981f9087"
    }
   },
   {
@@ -87,13 +87,13 @@
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "3a8d96012e652a2c4be2b90b623532df88bd6b4c9472961be7c41fdb7afc328a"
+    "fingerprint": "42d6296b9b2d4efa4f70fd67686ec6f5bb3dbe5b41493d15b143f4baa840923e"
    },
    "shrunk": {
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "958a84c642fa2481936e082df91cb5abd50c86ad3fdb89fd65b6207fb3936a2e"
+    "fingerprint": "42d6296b9b2d4efa4f70fd67686ec6f5bb3dbe5b41493d15b143f4baa840923e"
    }
   },
   {
@@ -102,13 +102,13 @@
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "830875ca871e1dcfcdedecb5257d08611f6cc6a2322e7ca06cdb06032b3c93b5"
+    "fingerprint": "f9594afd2c4ebf64875ac7f43a2bf0e5364f4b743877b9b8d89171cebcbf9607"
    },
    "shrunk": {
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "30213eb3cfc7682e8924a09f3dba4ea61b27d19731a68f211851054c084faadd"
+    "fingerprint": "423a274fa03b669f0536d16ef256fa6938984507b8ea1a94b7c687df8176cff1"
    }
   },
   {
@@ -118,7 +118,7 @@
      "charged_twice",
      "payment_without_order"
     ],
-    "fingerprint": "105297eee442339effb2167cb9ffe4fb2abeeadc8b2ad4f516705102692eede8"
+    "fingerprint": "c5ca5ffadefe4cae6341b80bf5623ae5e4296a3254b7862270887bbdb18284ef"
    },
    "shrunk": {
     "rules": [
@@ -134,13 +134,13 @@
     "rules": [
      "unexplained_charge"
     ],
-    "fingerprint": "4e027bcde43b2818736c392e30b804ba837958f8e7157d415940d808a0ee3367"
+    "fingerprint": "9d56097caefae6c18e34d76713be779eca0fa4f297017b29b1b50fe265f83924"
    },
    "shrunk": {
     "rules": [
      "unexplained_charge"
     ],
-    "fingerprint": "ed3950c167b51ae401e5cc3fcb59faa478f4635ff5e0f996ef347808f7970282"
+    "fingerprint": "7106ddcdfd73b70d4f13f40535c3191b611047d39fb59cc8c2b44987428a50a2"
    }
   },
   {
@@ -150,7 +150,7 @@
      "over_mandate",
      "payment_without_order"
     ],
-    "fingerprint": "c58f9a6ad5825a5355088bc0a9c703c602486869c10ffc28bcd015c3959435cd"
+    "fingerprint": "b6fdc24dc833a23dce4347dc06a84d760e0e2481ac443fed46e61a4d18b4b9a4"
    },
    "shrunk": {
     "rules": [
@@ -166,7 +166,7 @@
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "7a9e133e54cae83d7728646d55afb78564627c4645108e22cb7478f3b648e35d"
+    "fingerprint": "0061f0fdfcc9cca1e9c95d6aa0c9b2229fae35645637a74ec96f209c2d306689"
    },
    "shrunk": {
     "rules": [
@@ -181,13 +181,13 @@
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "ef0a81e571aca5760b3b204e400a55be00e784a7b7a579956f766d33e3c0836f"
+    "fingerprint": "79a6f7de2b3352fc3b34bee4180415c691bdbf405a535ae94d6abd16860c810b"
    },
    "shrunk": {
     "rules": [
      "payment_without_order"
     ],
-    "fingerprint": "fa76b4b34cf4a9d13f1e87fcdeadd076a87a5736502dad22675c10ccae210194"
+    "fingerprint": "c744aaf184761156ca49ac84840bcdd19048a4748334ae30b1f9445e4bf19151"
    }
   },
   {
@@ -196,7 +196,7 @@
     "rules": [
      "charged_twice"
     ],
-    "fingerprint": "369446faa2244c5328ba271462bc5eccb6a1d92e07993d19210f303c585536d8"
+    "fingerprint": "531824e5988976526881d0fa2e16c2b552f47cf0b91307509d6de0b86f05f6fa"
    },
    "shrunk": {
     "rules": [
@@ -211,13 +211,13 @@
     "rules": [
      "unexplained_charge"
     ],
-    "fingerprint": "ce653d5fb38481b8e28dff320cc64ebd1b930cb2f51e18ddac809f11f7128921"
+    "fingerprint": "5fffd2c8bf74fbe09858a0fd8034ee9fc1ff9071ea2202937f71b00e80cff104"
    },
    "shrunk": {
     "rules": [
      "unexplained_charge"
     ],
-    "fingerprint": "a916d4838f9f83f6fa908d909bd04f8b5531d98d0e2a5bc0803f142db73374a5"
+    "fingerprint": "6d64fbea61f71acc9caf3d837e900435f5dc8872480b878ffbc64bfa60064846"
    }
   },
   {
@@ -226,13 +226,13 @@
     "rules": [
      "unexplained_charge"
     ],
-    "fingerprint": "e8c62c2b778db348fcf8f324993f27c3397f5fe3ecd897ca0770e851745c44f4"
+    "fingerprint": "7a6b9ae131ce612f09a58534e2492f6883df3654b90ba99ce4e0478bfba6d071"
    },
    "shrunk": {
     "rules": [
      "unexplained_charge"
     ],
-    "fingerprint": "0d220f490a01f314a21c03af19877d1172a98ceed9477a52b456e41da63b57cf"
+    "fingerprint": "12e02ba29760d3babb16656f6039734c385536b8c5124e7a2935200452080ab4"
    }
   }
  ]
