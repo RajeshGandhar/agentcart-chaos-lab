@@ -1,0 +1,6 @@
+# The official UCP sample shop, for scripts/check_local_shops.py
+-r requirements.txt
+aiosqlite==0.22.1
+greenlet==3.5.6
+shortuuid==1.0.13
+SQLAlchemy==2.1.10

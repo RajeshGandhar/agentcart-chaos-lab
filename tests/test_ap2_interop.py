@@ -6,8 +6,8 @@ import sys
 import pytest
 from common import CACHE
 
-from agentcart.crypto import make_key, sha256_b64u
-from agentcart.faults import Buy, Schedule
+from agentcart.crypto import jws_payload, make_key, sha256_b64u
+from agentcart.faults import Buy, Event, Schedule
 from agentcart.sim import run
 
 SDK = CACHE / "ap2" / "code" / "sdk" / "python"
@@ -39,8 +39,6 @@ def signed():
 
 
 def outer(token: str) -> dict:
-    from agentcart.crypto import jws_payload
-
     return jws_payload(token.split("~~")[1].split("~")[0])
 
 
@@ -73,3 +71,21 @@ def test_sdk_rejects_an_expired_mandate(sdk, signed):
     head = outer(signed[1])
     with pytest.raises(Exception):  # noqa: B017
         verify(signed[1], head["aud"], head["nonce"], head["iat"] + 100_000)
+
+
+def test_our_receipts_fit_the_ap2_schemas(sdk):
+    from ap2.sdk.generated.checkout_receipt import CheckoutReceipt
+    from ap2.sdk.generated.payment_receipt import PaymentReceipt
+
+    paid = run(Schedule((Buy("p1"),)))
+    refused = run(Schedule((Buy("p1"),), (Event("short_mandate", "p1", 1), Event("skew", "psp", 120))))
+    seen = set()
+    for world in (paid, refused):
+        for _, message in world.agent.journal:
+            extra = json.loads(message.wire["body"] or b"{}").get("ap2", {})
+            for name, model in (("checkout_receipt", CheckoutReceipt), ("payment_receipt", PaymentReceipt)):
+                if name in extra:
+                    payload = jws_payload(extra[name])
+                    model.model_validate(payload)
+                    seen.add((name, payload["status"]))
+    assert {("checkout_receipt", "Success"), ("checkout_receipt", "Error"), ("payment_receipt", "Success")} <= seen

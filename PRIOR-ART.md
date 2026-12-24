@@ -36,6 +36,12 @@ So this project tests a protocol combination that live shops have hardly begun t
 | [Whispers of Wealth, arXiv 2601.22569](https://arxiv.org/abs/2601.22569) and [Beyond the Mandate, arXiv 2608.23858](https://arxiv.org/abs/2608.23858) | Prompt injection and a threat model for AP2. | Attacks only. No network faults or shrinking. |
 | [When the Price Matches but the Order Changes, arXiv 2612.05226](https://arxiv.org/abs/2612.05226) | Swapped merchants and orders that keep the price. | Tests the buyer's approval step only. |
 
+Open proposals in the two protocols point the same way: signed receipts for every charge and refund
+([ucp#1063](https://github.com/Universal-Commerce-Protocol/ucp/issues/1063)), a defined checkout JWT
+([ucp#905](https://github.com/Universal-Commerce-Protocol/ucp/issues/905)), consuming a mandate once
+([AP2#346](https://github.com/google-agentic-commerce/AP2/issues/346)). They change the protocols; this project measures what
+goes wrong with the published ones. See [findings/](findings/README.md).
+
 Deterministic simulation, property-based testing and delta debugging are old, well-understood ideas. Nothing here
 claims to have invented them.
 

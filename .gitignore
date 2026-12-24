@@ -1,7 +1,6 @@
-.venv/
-.cache/
-__pycache__/
 *.pyc
+.cache/
 .pytest_cache/
 .ruff_cache/
-/tmp/
+.venv/
+__pycache__/

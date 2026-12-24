@@ -1,0 +1,10 @@
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.8
+# The official AP2 SDK (tests/test_ap2_interop.py, scripts/check_findings.py)
+jwcrypto==1.6.4
+sd-jwt==0.10.4
+# The optional model planner
+anthropic==2.25.0
+# scripts/chart.py
+matplotlib==3.11.2

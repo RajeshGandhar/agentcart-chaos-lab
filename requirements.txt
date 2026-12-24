@@ -1,0 +1,9 @@
+# The lab and its checks. Versions read from PyPI on 2026-12-24.
+cryptography==51.0.1
+pydantic==2.14.4
+# Needed by the official UCP conformance suite, which runs unmodified.
+absl-py==2.5.1
+fastapi==0.168.4
+httpx==0.29.0
+ucp-sdk==0.4.6
+uvicorn==0.58.0

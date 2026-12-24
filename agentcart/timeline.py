@@ -5,8 +5,10 @@ from __future__ import annotations
 import heapq
 import html
 import json
+import time
 
 from .crypto import SignatureError, sha256_b64u, verify_message
+from .pricing import MINOR_DIGITS
 from .rules import RULES
 from .verdict import Verdict, judge
 
@@ -62,7 +64,12 @@ def in_causal_order(evidence: dict) -> list[dict]:
 
 
 def _money(amount: int, currency: str) -> str:
-    return f"{amount} {currency} minor units"
+    digits = MINOR_DIGITS.get(currency, 2)
+    return f"{amount / 10**digits:.{digits}f} {currency}"
+
+
+def _clock(seconds: int) -> str:
+    return time.strftime("%H:%M:%S", time.gmtime(seconds))
 
 
 def _say(e: dict) -> str:
@@ -77,7 +84,7 @@ def _say(e: dict) -> str:
     if path == "/charges":
         return f"asks the provider to charge {_money(body['amount'], body['currency'])} (key {message['headers']['idempotency-key'][-12:]})"
     if path == "/refunds":
-        return f"asks the provider to refund {body['amount']} minor units"
+        return f"asks the provider to refund {body['amount']} minor units of {body['charge_id']}"
     if path == "/webhooks/orders":
         done = sum(line["quantity"]["fulfilled"] for line in body["line_items"])
         asked = sum(line["quantity"]["total"] for line in body["line_items"])
@@ -120,7 +127,7 @@ def render_text(evidence: dict, verdict: Verdict | None = None) -> str:
     table = rows(evidence)
     for row in table[:MAX_ROWS]:
         note = "" if row["received"] else "  <- no proof that it arrived"
-        lines.append(f"  {row['clock']}  {row['ref']}  {NAMES[row['who']]} {row['what']}{note}")
+        lines.append(f"  {_clock(row['clock'])}  {row['ref']}  {NAMES[row['who']]} {row['what']}{note}")
     if len(table) > MAX_ROWS:
         lines.append(f"  ... and {len(table) - MAX_ROWS} more signed messages")
     lines.append(f"\n{verdict.ignored} record(s) ignored because the signature does not match the content.")
@@ -147,12 +154,12 @@ def render_html(evidence: dict, title: str) -> str:
         parts.append(f"<div class=breach><b>{NAMES[b.party]}</b> broke the rule: {esc(RULES[b.rule])}<br>{esc(b.reason)}{refs}</div>")
     if not verdict.breaches:
         parts.append("<div class=none>The signed records show no broken money rule.</div>")
-    parts.append("<h2>What the signed records show</h2><table><tr><th>Clock of signer<th>Who<th>What<th>Record")
+    parts.append("<h2>What the signed records show</h2><table><tr><th>Signer's clock<th>Who<th>What<th>Record")
     table = rows(evidence)
     for row in table[:MAX_ROWS]:
         lost = "" if row["received"] else " <span class=lost>(no proof that it arrived)</span>"
         mark = " class=cited" if row["ref"] in cited else ""
-        parts.append(f"<tr{mark}><td>{row['clock']}<td>{NAMES[row['who']]}<td>{esc(row['what'])}{lost}<td><code>{esc(row['ref'])}</code>")
+        parts.append(f"<tr{mark}><td>{_clock(row['clock'])}<td>{NAMES[row['who']]}<td>{esc(row['what'])}{lost}<td><code>{esc(row['ref'])}</code>")
     parts.append(f"</table><p>{verdict.ignored} record(s) ignored because the signature does not match the content. ")
     parts.append("This page names which party broke a technical rule. It is not a legal finding.</p></html>")
     return "".join(parts)

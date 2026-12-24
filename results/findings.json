@@ -1,0 +1,23 @@
+{
+  "ucp_commit": "87dd4b1fcff9105d68173120897237fa784c74ef",
+  "ap2_commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
+  "checkout_mandate_pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*\\.[A-Za-z0-9_-]+(~[A-Za-z0-9_-]+)*$",
+  "sdk_mandate_shape": "x.x.x~x~x~~x.x.x~x~x~",
+  "pattern_accepts_sdk_mandate": false,
+  "ucp_extension_mentions_receipt": false,
+  "ucp_checkout_has_merchant": false,
+  "ap2_payment_receipt_fields": [
+    "error",
+    "error_description",
+    "iat",
+    "iss",
+    "network_confirmation_id",
+    "payment_id",
+    "psp_confirmation_id",
+    "reference",
+    "status"
+  ],
+  "ap2_schemas_about_refunds": [],
+  "reply_signature_covers": "\"@status\" \"content-digest\" \"content-type\"",
+  "reply_signature_valid_without_its_request": true
+}

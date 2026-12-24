@@ -3,6 +3,7 @@
 UCP_VERSION = "2026-08-25"  # newest tagged UCP release on 2026-12-24
 UCP_TAG = "v2026-08-25"
 UCP_COMMIT = "87dd4b1fcff9105d68173120897237fa784c74ef"
+UCP_REPO = "https://github.com/Universal-Commerce-Protocol/ucp"
 
 AP2_VERSION = "0.2.0"
 AP2_COMMIT = "e1ea56db72a6385bce3e5c1112b3a56ce60acb43"  # main, v0.2.0 plus packaging fixes
