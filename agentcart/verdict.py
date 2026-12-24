@@ -299,7 +299,11 @@ def _outcome(case: _Case, charges: list[tuple[str, Chain]]) -> list[Breach]:
     out: list[Breach] = []
     confirmed, served = case.confirmed(), set()
     for charge_id, chain in charges:
-        kept = case.charges[charge_id]["amount"] - case.refunded[charge_id]
+        # Money taken beyond the mandate is the provider's breach (see _check_amount) unless the
+        # shop asked for it, so the shop answers only for what it asked for.
+        asked = max((a.body["amount"] for a in case.asks_for(chain.closed_ref)), default=None)
+        taken = case.charges[charge_id]["amount"]
+        kept = min(taken, asked or taken) - case.refunded[charge_id]
         checkout_id = case.checkout_of.get(chain.closed["transaction_id"])
         if checkout_id in confirmed and checkout_id not in served:
             served.add(checkout_id)
@@ -341,7 +345,7 @@ def _short_delivery(case: _Case, charge_id: str, kept: int, states: list[Record]
         fair += -(-paid * units["fulfilled"] // units["total"])
     if kept <= fair:
         return []
-    due = case.charges[charge_id]["amount"] - fair
+    due = kept + case.refunded[charge_id] - fair
     asked = [a for a in case.refund_asks if a.body["charge_id"] == charge_id]
     if any(a.body["amount"] >= due for a in asked):
         done = [r for a in asked for r in case.answers.get(a.message["headers"]["idempotency-key"], []) if r.body.get("status") == "succeeded"]

@@ -1,0 +1,58 @@
+{
+ "label": "round1-after-fix",
+ "judge_sha256": "86536afb28b908f1",
+ "set": "unseen1",
+ "seed": 101,
+ "disputes": 280,
+ "agree": 280,
+ "agreement_pct": 100.0,
+ "by_case": {
+  "shop_confirms_declined": [
+   40,
+   40
+  ],
+  "shop_hides_success": [
+   40,
+   40
+  ],
+  "shop_refunds_half": [
+   40,
+   40
+  ],
+  "psp_receipt_without_money": [
+   40,
+   40
+  ],
+  "psp_charges_again_later": [
+   40,
+   40
+  ],
+  "psp_overcharges": [
+   40,
+   40
+  ],
+  "agent_buys_twice": [
+   40,
+   40
+  ]
+ },
+ "by_evidence": {
+  "complete": [
+   70,
+   70
+  ],
+  "withheld": [
+   70,
+   70
+  ],
+  "forged": [
+   70,
+   70
+  ],
+  "gaps": [
+   70,
+   70
+  ]
+ },
+ "misses": []
+}
