@@ -14,16 +14,12 @@ import time
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+from common import CACHE, ROOT, fetch, free_ports, save, storefront
 
-from agentcart.net import control, free_ports, send  # noqa: E402
-from agentcart.versions import CONFORMANCE_COMMIT, CONFORMANCE_REPO, UCP_VERSION  # noqa: E402
+from agentcart.versions import CONFORMANCE_COMMIT, CONFORMANCE_REPO, UCP_VERSION
 
-CACHE = ROOT / ".cache" / "conformance"
-WORK = ROOT / ".cache" / "conformance-run"
-OUT = ROOT / "results" / "conformance.json"
-FIXTURES = CACHE / "shopping" / "fixtures" / "flower_shop"
+WORK = CACHE / "conformance-run"
+FLOWER_SHOP = Path("shopping") / "fixtures" / "flower_shop"
 # Each test waits on servers of its own, so the parts run side by side without loading the CPU.
 SHARDS = (
     "core,common",
@@ -41,22 +37,8 @@ SHARDS = (
 )
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout.strip()
-
-
-def fetch_suite() -> None:
-    if not (CACHE / ".git").exists():
-        git("clone", "--quiet", CONFORMANCE_REPO, str(CACHE))
-    if git("-C", str(CACHE), "rev-parse", "HEAD") != CONFORMANCE_COMMIT:
-        git("-C", str(CACHE), "fetch", "--quiet", "origin")
-        git("-C", str(CACHE), "checkout", "--quiet", CONFORMANCE_COMMIT)
-    if git("-C", str(CACHE), "status", "--porcelain", "--untracked-files=no"):
-        raise SystemExit(f"{CACHE} has local changes. The suite must run unmodified.")
-
-
-def shard_names() -> list[str]:
-    sys.path.insert(0, str(CACHE))
+def shard_names(suite: Path) -> list[str]:
+    sys.path.insert(0, str(suite))
     from runner import SUITE_REGISTRY
 
     named = {m for shard in SHARDS if shard for m in shard.split(",")}
@@ -64,54 +46,43 @@ def shard_names() -> list[str]:
     return [shard or ",".join(rest) for shard in SHARDS]
 
 
-def write_input() -> Path:
+def write_input(suite: Path) -> Path:
     """The suite's own sample input, aimed at the UCP version this shop implements."""
-    data = json.loads((FIXTURES / "conformance_input.json").read_text(encoding="utf-8"))
+    data = json.loads((suite / FLOWER_SHOP / "conformance_input.json").read_text(encoding="utf-8"))
     data |= {"ucp_version": UCP_VERSION, "allow_unreachable_urls": []}
     path = WORK / "conformance_input.json"
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return path
 
 
+def run_suite(suite: Path, shop: str, secret: str) -> list[tuple[Path, Path]]:
+    """Run every part of the suite at the same time. Returns (outcomes, log) for each part."""
+    given, names = write_input(suite), shard_names(suite)
+    ports, jobs = free_ports(2 * len(names)), []
+    for i, modules in enumerate(names):
+        out, log = WORK / f"part{i}.json", WORK / f"part{i}.log"
+        out.unlink(missing_ok=True)
+        command = [
+            sys.executable, str(ROOT / "scripts" / "suite_shard.py"), str(suite), str(out), "--suite", modules, "--verbose",
+            "--server_url", shop, "--conformance_input", str(given), "--simulation_secret", secret,
+            "--mock_webhook_port", str(ports[2 * i]), "--mock_agent_port", str(ports[2 * i + 1]),
+        ]  # fmt: skip
+        with log.open("w", encoding="utf-8") as file:
+            jobs.append((subprocess.Popen(command, cwd=suite, stdout=file, stderr=subprocess.STDOUT), out, log))
+    for job, _, _ in jobs:
+        job.wait(timeout=600)
+    return [(out, log) for _, out, log in jobs]
+
+
 def main() -> int:
-    fetch_suite()
+    suite = fetch(CONFORMANCE_REPO, CONFORMANCE_COMMIT, "conformance")
     WORK.mkdir(parents=True, exist_ok=True)
-    given, secret = write_input(), secrets.token_hex(8)
-    shop, psp, hub, *ports = free_ports(3 + 2 * len(SHARDS))
-    url = {n: f"http://127.0.0.1:{p}" for n, p in (("shop", shop), ("psp", psp), ("hub", hub))}
-    module = [sys.executable, "-m"]
-    commands = [
-        [*module, "agentcart.net", "proxy", "--port", str(hub), "--speed", "10", "--peer", f"psp={url['psp']}"],
-        [*module, "agentcart.net", "psp", "--port", str(psp), "--hub", url["hub"], "--speed", "10"],
-        [*module, "agentcart.storefront", "--port", str(shop), "--hub", url["hub"], "--data", str(FIXTURES), "--secret", secret],
-    ]
-    servers = [subprocess.Popen(c, cwd=ROOT) for c in commands]
-    started = time.monotonic()
-    try:
-        for _ in range(200):
-            if all(send(f"{u}/_test/log", "POST", b"{}", {}, 1) for u in url.values()):
-                break
-            time.sleep(0.05)
-        control(url["psp"], "reset", {"psp_options": {"test_cards": True}})
-        jobs = []
-        for i, names in enumerate(shard_names()):
-            out, log = WORK / f"shard{i}.json", WORK / f"shard{i}.log"
-            out.unlink(missing_ok=True)
-            command = [
-                sys.executable, str(ROOT / "scripts" / "suite_shard.py"), str(CACHE), str(out), "--suite", names, "--verbose",
-                "--server_url", url["shop"], "--conformance_input", str(given), "--simulation_secret", secret,
-                "--mock_webhook_port", str(ports[2 * i]), "--mock_agent_port", str(ports[2 * i + 1]),
-            ]  # fmt: skip
-            with log.open("w", encoding="utf-8") as file:
-                jobs.append((subprocess.Popen(command, cwd=CACHE, stdout=file, stderr=subprocess.STDOUT), out, log))
-        for job, _, _ in jobs:
-            job.wait(timeout=600)
-    finally:
-        for server in servers:
-            server.terminate()
+    secret, started = secrets.token_hex(8), time.monotonic()
+    with storefront(suite / FLOWER_SHOP, secret) as url:
+        parts = run_suite(suite, url["shop"], secret)
     outcomes: dict[str, dict] = {}
     broken = 0
-    for _, out, log in jobs:
+    for out, log in parts:
         if not out.exists():
             raise SystemExit(f"A part of the suite did not finish. See {log}")
         part = json.loads(out.read_text(encoding="utf-8"))
@@ -132,8 +103,7 @@ def main() -> int:
                  if o["status"] in ("skipped", "not_applicable")},
         "passes": sorted(n for n, o in outcomes.items() if o["status"] == "passed"),
     }  # fmt: skip
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    save("conformance.json", result)
     print({k: result[k] for k in ("tests", "passed", "failed", "skipped", "not_applicable", "seconds")})
     return 0 if result["failed"] == 0 else 1
 

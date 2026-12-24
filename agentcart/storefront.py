@@ -226,8 +226,9 @@ class Storefront(Shop):
 class FrontHost(Host):
     """Serves a Storefront to unsigned test platforms on this machine, and nobody else."""
 
-    def __init__(self, products: list[Product], port: int, hub: str, secret: str) -> None:
-        self.products, self.secret, self.base = products, secret, f"http://127.0.0.1:{port}"
+    def __init__(self, products: list[Product], port: int, hub: str, secret: str, bugs: frozenset[str] = frozenset()) -> None:
+        self.products, self.secret, self.bugs = products, secret, bugs
+        self.base = f"http://127.0.0.1:{port}"
         self.platforms: dict[str, dict] = {}
         self.events: dict[str, str] = {}
         super().__init__("shop", hub, 1.0)
@@ -235,7 +236,7 @@ class FrontHost(Host):
     def reset(self, options: dict) -> None:
         super().reset(options)
         self.clock = Clock(1.0, int(time.time()))
-        self.party = Storefront(self.party.key, self.party.jwks, products=self.products)
+        self.party = Storefront(self.party.key, self.party.jwks, self.bugs, products=self.products)
         self.party.base_url = self.base
         self.party.clock_ms = self.clock.ms
 
@@ -333,8 +334,9 @@ def main() -> None:
     parser.add_argument("--hub", required=True)
     parser.add_argument("--data", type=Path, required=True, help="folder with products.csv and inventory.csv")
     parser.add_argument("--secret", required=True, help="value the suite sends as Simulation-Secret")
+    parser.add_argument("--bug", action="append", default=[], help="switch on a planted bug")
     args = parser.parse_args()
-    listen(FrontHost(read_products(args.data), args.port, args.hub, args.secret), args.port)
+    listen(FrontHost(read_products(args.data), args.port, args.hub, args.secret, frozenset(args.bug)), args.port)
     threading.Event().wait()
 
 

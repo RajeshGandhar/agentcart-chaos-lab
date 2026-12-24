@@ -217,6 +217,9 @@ class Host:
                     self.busy -= 1
 
     def control(self, path: str, headers: dict, body: bytes) -> tuple[int, dict, bytes]:
+        if path == "/_test/ledger" and self.name == "psp":  # test money, read only
+            rows = [{k: e.get(k) for k in ("checkout_id", "amount")} for e in self.party.ledger if e["kind"] == "charge"]
+            return 200, {"content-type": "application/json"}, dumps({"charges": rows})
         if headers.get(SECRET) != LAB_SECRET:
             return 403, {}, b""
         data, out = json.loads(body or b"{}"), {}

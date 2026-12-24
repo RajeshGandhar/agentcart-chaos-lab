@@ -1,0 +1,98 @@
+{
+  "samples_commit": "63b930a220d00c5837e237be2e88849371462fe0",
+  "reports": [
+    {
+      "target": "reference shop",
+      "ucp_version": "2026-08-25",
+      "stories": 60,
+      "requests": 552,
+      "orders": 0,
+      "sees_ledger": true,
+      "findings": []
+    },
+    {
+      "target": "reference shop with shop_repeats_complete",
+      "ucp_version": "2026-08-25",
+      "stories": 60,
+      "requests": 868,
+      "orders": 0,
+      "sees_ledger": true,
+      "findings": [
+        {
+          "rule": "charged_twice",
+          "seen": "2 charges for one checkout: [5000, 5000]",
+          "story_number": 1,
+          "events": 3,
+          "story": {
+            "currency": "USD",
+            "events": [
+              [
+                "buy",
+                "p1",
+                "rose",
+                1,
+                100,
+                "",
+                0
+              ],
+              [
+                "pay",
+                "",
+                "same moment"
+              ],
+              [
+                "pay_new_key",
+                "",
+                "next"
+              ]
+            ]
+          }
+        },
+        {
+          "rule": "payment_without_order",
+          "seen": "the checkout is canceled and its order still stands",
+          "story_number": 41,
+          "events": 4,
+          "story": {
+            "currency": "USD",
+            "events": [
+              [
+                "buy",
+                "p1",
+                "rose",
+                3,
+                100,
+                "",
+                0
+              ],
+              [
+                "pay",
+                "",
+                "next"
+              ],
+              [
+                "bad_card",
+                "",
+                "next"
+              ],
+              [
+                "cancel",
+                "",
+                "same moment"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "target": "official UCP sample shop (Python)",
+      "ucp_version": "2026-04-08",
+      "stories": 60,
+      "requests": 495,
+      "orders": 0,
+      "sees_ledger": false,
+      "findings": []
+    }
+  ]
+}

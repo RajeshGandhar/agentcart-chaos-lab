@@ -122,7 +122,7 @@ class Psp(Party):
         amount, currency, charge_id = body["amount"], body["currency"], self.new_id("ch")
         signed = receipt(self.key, ISSUER, self.now(), "", payment_id=charge_id, amount=amount, currency=currency)
         self.charges[charge_id] = {"amount": amount, "currency": currency, "refunded": 0, "payee": payee}
-        self._move("charge", charge_id, amount, currency, receipt=signed)
+        self._move("charge", charge_id, amount, currency, receipt=signed, checkout_id=body["transaction_id"])
         return Reply(200, {"status": "succeeded", "charge_id": charge_id, "amount": amount, "currency": currency, "payment_receipt": signed})
 
     def _late(self, entry: dict) -> Task:
