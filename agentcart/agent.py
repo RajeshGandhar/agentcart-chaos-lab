@@ -137,6 +137,8 @@ class Agent(Party):
             yield from self._try_to_buy(purchase, mandates, sku, quantity, attempt)
             if purchase.status != "no_answer":
                 break
+        if "agent_buys_again_after_success" in self.bugs and purchase.status == "bought":
+            yield from self._try_to_buy(Purchase(intent), mandates, sku, quantity, 8)
         return purchase
 
     def _try_to_buy(self, purchase: Purchase, mandates: tuple[str, str], sku: str, quantity: int, attempt: int) -> Task:

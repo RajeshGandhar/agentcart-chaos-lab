@@ -416,6 +416,11 @@ class Shop(Party):
             "shipped": [],
             "refunds": [],
         }
+        if "shop_two_orders_one_payment" in self.bugs:
+            twin = self.new_id("order")
+            session["order"] = twin
+            session["receipt"] = receipt(self.key, self.base_url, self.now(), attempt["ref"], order_id=twin)
+            self.orders[twin] = {**self.orders[order_id], "id": twin, "shipped": [], "refunds": []}
 
     # --- after the order -------------------------------------------------------------------
 
@@ -441,7 +446,8 @@ class Shop(Party):
         if refund and order["charge_id"] and "shop_no_refund_on_short_ship" not in self.bugs:
             body = {"charge_id": order["charge_id"], "amount": refund, "reason": "not_shipped"}
             reply = yield from call_until_answered(
-                lambda: Call("psp", "refund", "POST", "/refunds", body, idem=f"refund-{order_id}"), BACKGROUND_TRIES
+                lambda: Call("psp", "refund", "POST", "/refunds", body, idem=f"refund-{order_id}"),
+                1 if "shop_refund_gives_up" in self.bugs else BACKGROUND_TRIES,
             )
             if reply is not None and reply.ok:
                 order["refunds"].append({"amount": refund, "receipt": reply.body["refund_receipt"]})

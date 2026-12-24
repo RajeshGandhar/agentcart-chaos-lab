@@ -30,6 +30,15 @@ UNSEEN: dict[str, str] = {
     "agent_buys_twice": "The agent runs the same request as two parallel purchases.",
 }
 
+# A second batch, written after the judge was corrected on the first one.
+UNSEEN2: dict[str, str] = {
+    "shop_refund_gives_up": "The shop asks for a refund once and forgets it when no answer comes.",
+    "shop_two_orders_one_payment": "The shop confirms two orders for one payment.",
+    "psp_declines_then_charges": "The provider signs a refusal and takes the money ten seconds later.",
+    "psp_charges_at_random_key": "The provider mixes up two buyers' answers and repeats a charge under a new key.",
+    "agent_buys_again_after_success": "The agent reuses a mandate that has already paid for an order.",
+}
+
 
 def owner(bug: str) -> str:
     return bug.split("_", 1)[0]

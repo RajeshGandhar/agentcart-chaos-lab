@@ -57,6 +57,13 @@ class Psp(Party):
         if seen and "psp_ignores_idempotency_key" not in self.bugs:
             return seen[1] if seen[0] == digest else Reply(409, {"error": "idempotency_conflict"})
         reply = action(request)
+        if "psp_declines_then_charges" in self.bugs and action == self._charge and reply.ok:
+            reply = Reply(402, self._declined("processor_error", read_chain(request.body["payment_mandate"], self.jwks["user"]).closed_ref))
+            late = self.ledger.pop()
+            yield Spawn(self._late(late))
+        if "psp_charges_at_random_key" in self.bugs and action == self._charge and reply.ok:
+            again = self._charge(request)
+            self.replies[f"{request.idem}-x"] = (digest, Reply(200, {**again.body, "idempotency_key": f"{request.idem}-x"}))
         if "psp_charges_again_later" in self.bugs and action == self._charge and reply.ok:
             yield Spawn(self._again(reply.body["charge_id"]))
         reply.body["idempotency_key"] = request.idem
@@ -104,6 +111,10 @@ class Psp(Party):
             200,
             {"status": "succeeded", "charge_id": charge_id, "amount": amount, "currency": currency, "payment_receipt": signed},
         )
+
+    def _late(self, entry: dict) -> Task:
+        yield Sleep(10_000)
+        self.ledger.append({**entry, "at": self.now()})
 
     def _again(self, charge_id: str) -> Task:
         yield Sleep(20_000)
