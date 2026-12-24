@@ -1,0 +1,125 @@
+{
+ "label": "planted-development",
+ "judge_sha256": "be84c52dffd4154a",
+ "set": "planted",
+ "seed": 101,
+ "disputes": 288,
+ "agree": 286,
+ "agreement_pct": 99.31,
+ "by_case": {
+  "shop_new_key_on_retry": [
+   15,
+   16
+  ],
+  "shop_confirms_on_timeout": [
+   16,
+   16
+  ],
+  "shop_gives_up_on_timeout": [
+   16,
+   16
+  ],
+  "shop_repeats_complete": [
+   16,
+   16
+  ],
+  "shop_no_refund_on_short_ship": [
+   16,
+   16
+  ],
+  "shop_rounds_refund_per_unit": [
+   16,
+   16
+  ],
+  "shop_cancels_during_payment": [
+   16,
+   16
+  ],
+  "psp_ignores_idempotency_key": [
+   15,
+   16
+  ],
+  "psp_ignores_expiry": [
+   16,
+   16
+  ],
+  "psp_ignores_amount": [
+   16,
+   16
+  ],
+  "psp_replays_as_declined": [
+   16,
+   16
+  ],
+  "psp_forgets_refund": [
+   16,
+   16
+  ],
+  "agent_rebuys_after_timeout": [
+   16,
+   16
+  ],
+  "agent_obeys_page_text": [
+   16,
+   16
+  ],
+  "agent_signs_without_checking": [
+   16,
+   16
+  ],
+  "nobody": [
+   48,
+   48
+  ]
+ },
+ "by_evidence": {
+  "complete": [
+   72,
+   72
+  ],
+  "withheld": [
+   72,
+   72
+  ],
+  "forged": [
+   72,
+   72
+  ],
+  "gaps": [
+   70,
+   72
+  ]
+ },
+ "misses": [
+  {
+   "index": 198,
+   "case": "shop_new_key_on_retry",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [
+    "psp"
+   ],
+   "reasons": [
+    "psp: Charged 2 times on 1 request key(s)."
+   ]
+  },
+  {
+   "index": 205,
+   "case": "psp_ignores_idempotency_key",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Charged 3 times on 1 request key(s).",
+    "shop: Owes the buyer 3501 for goods not sent and asked for no refund."
+   ]
+  }
+ ]
+}

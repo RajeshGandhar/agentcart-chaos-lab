@@ -347,10 +347,11 @@ def _short_delivery(case: _Case, charge_id: str, kept: int, states: list[Record]
         return []
     due = kept + case.refunded[charge_id] - fair
     asked = [a for a in case.refund_asks if a.body["charge_id"] == charge_id]
-    if any(a.body["amount"] >= due for a in asked):
-        done = [r for a in asked for r in case.answers.get(a.message["headers"]["idempotency-key"], []) if r.body.get("status") == "succeeded"]
+    done = [r for a in asked for r in case.answers.get(a.message["headers"]["idempotency-key"], []) if r.body.get("status") == "succeeded"]
+    # A request counts against the provider only if the provider had it. The shop must keep asking.
+    if any(a.body["amount"] >= due and (a.received or done) for a in asked):
         return [Breach("psp", "payment_without_order", "Confirmed a refund that its statement does not show.", tuple(r.ref for r in (done or asked)[:1]))]
-    what = f"asked for a refund of {asked[0].body['amount']}" if asked else "asked for no refund"
+    what = f"asked for {asked[0].body['amount']} without an answer or in too small an amount" if asked else "asked for no refund"
     return [Breach("shop", "payment_without_order", f"Owes the buyer {due} for goods not sent and {what}.", (state.ref,))]
 
 

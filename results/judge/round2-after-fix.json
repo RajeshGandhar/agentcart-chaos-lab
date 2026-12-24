@@ -1,0 +1,466 @@
+{
+ "label": "round2-after-fix",
+ "judge_sha256": "be84c52dffd4154a",
+ "set": "unseen2",
+ "seed": 102,
+ "disputes": 200,
+ "agree": 159,
+ "agreement_pct": 79.5,
+ "by_case": {
+  "shop_refund_gives_up": [
+   40,
+   40
+  ],
+  "shop_two_orders_one_payment": [
+   0,
+   40
+  ],
+  "psp_declines_then_charges": [
+   39,
+   40
+  ],
+  "psp_charges_at_random_key": [
+   40,
+   40
+  ],
+  "agent_buys_again_after_success": [
+   40,
+   40
+  ]
+ },
+ "by_evidence": {
+  "complete": [
+   40,
+   50
+  ],
+  "withheld": [
+   39,
+   50
+  ],
+  "forged": [
+   40,
+   50
+  ],
+  "gaps": [
+   40,
+   50
+  ]
+ },
+ "misses": [
+  {
+   "index": 1,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 6,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 11,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 16,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 21,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 26,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 31,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 36,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 41,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 46,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 51,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 56,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 61,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 66,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 71,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 76,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 81,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 86,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 91,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 96,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 101,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 106,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 107,
+   "case": "psp_declines_then_charges",
+   "evidence": "withheld",
+   "truth": [
+    "psp",
+    "shop"
+   ],
+   "verdict": [
+    "psp"
+   ],
+   "reasons": [
+    "psp: The provider shows no signed mandate for ch_1."
+   ]
+  },
+  {
+   "index": 111,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 116,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 121,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 126,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 131,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 136,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 141,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 146,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 151,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 156,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 161,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 166,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 171,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 176,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 181,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "complete",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 186,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "withheld",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 191,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "forged",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  },
+  {
+   "index": 196,
+   "case": "shop_two_orders_one_payment",
+   "evidence": "gaps",
+   "truth": [
+    "shop"
+   ],
+   "verdict": [],
+   "reasons": []
+  }
+ ]
+}
