@@ -43,5 +43,5 @@ if __name__ == "__main__":
     result = {"label": label, **score(which, seed, count)}
     result["misses"] = [{k: m[k] for k in ("index", "case", "evidence", "truth", "verdict", "reasons")} for m in result["misses"]]
     path = ROOT / "results" / "judge" / f"{label}.json"
-    path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(label, result["agree"], "/", count, result["by_case"], result["by_evidence"])

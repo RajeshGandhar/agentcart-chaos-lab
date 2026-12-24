@@ -27,6 +27,7 @@ def use_project_python() -> None:
     try:
         import cryptography  # noqa: F401
         import ucp_sdk  # noqa: F401
+        import yaml  # noqa: F401
     except ImportError:
         local = next((p for p in (ROOT / ".venv/Scripts/python.exe", ROOT / ".venv/bin/python") if p.exists()), None)
         if local is None or Path(sys.executable) == local:
@@ -140,7 +141,10 @@ def check_verdicts(pool: ProcessPoolExecutor) -> Result:
 def check_conformance() -> Result:
     from conformance import measure
 
-    r = measure()
+    try:
+        r = measure()
+    except Exception as error:  # a check that cannot run has failed, and the others still count
+        return False, f"could not run: {type(error).__name__}: {error}", {"error": repr(error)}
     listed = r["passed"] + len(r["failures"]) + len(r["gaps"]) == r["tests"]
     text = f"{r['passed']}/{r['tests']} passed, {r['failed']} failed, {len(r['gaps'])} gaps listed with a reason"
     return r["failed"] == 0 and r["passed"] > 0 and listed, text, r
