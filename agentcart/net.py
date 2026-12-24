@@ -35,7 +35,7 @@ FOREVER_MS = 90_000
 def send(url: str, method: str, body: bytes, headers: dict[str, str], timeout: float) -> tuple[int, dict, bytes] | None:
     """One HTTP exchange. None if the peer does not answer in time or closes the connection."""
     parts = urlsplit(url)
-    connection = http.client.HTTPConnection(parts.hostname, parts.port, timeout=max(timeout, 0.001))
+    connection = http.client.HTTPConnection("127.0.0.1" if parts.hostname == "localhost" else parts.hostname, parts.port, timeout=max(timeout, 0.001))
     try:
         connection.request(method, parts.path or "/", body or None, headers)
         response = connection.getresponse()
@@ -88,11 +88,11 @@ def listen(app: Any, port: int) -> QuietServer:
 class Clock:
     """Shared fast-forward: `speed` virtual milliseconds pass per real one."""
 
-    def __init__(self, speed: float) -> None:
-        self.speed, self.zero = speed, time.monotonic()
+    def __init__(self, speed: float, start_s: int = START_S) -> None:
+        self.speed, self.start_s, self.zero = speed, start_s, time.monotonic()
 
     def ms(self) -> int:
-        return START_S * 1000 + int((time.monotonic() - self.zero) * 1000 * self.speed)
+        return self.start_s * 1000 + int((time.monotonic() - self.zero) * 1000 * self.speed)
 
     def sleep(self, ms: float) -> None:
         time.sleep(max(ms, 0) / 1000 / self.speed)
@@ -114,7 +114,8 @@ class Host:
             self.busy = 0
             self.clock.zero = time.monotonic()
             shop, psp, agent = build_parties(
-                frozenset(options.get("bugs", ())), options.get("currency", "USD"), deterministic=False
+                frozenset(options.get("bugs", ())), options.get("currency", "USD"), deterministic=False,
+                psp_options=options.get("psp_options"),
             )
             self.party: Party = {"shop": shop, "psp": psp, "agent": agent}[self.name]
             self.party.clock_ms = self.clock.ms

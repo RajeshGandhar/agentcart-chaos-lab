@@ -20,15 +20,23 @@ def split(amount: int, weights: list[int]) -> list[int]:
     return parts
 
 
+def applied_discounts(subtotal: int, codes: list[str]) -> list[tuple[str, int]]:
+    """Each known code once, in the order given, with the amount it takes off."""
+    left, out = subtotal, []
+    for code in dict.fromkeys(c.upper() for c in codes):
+        kind, value = DISCOUNTS.get(code, ("fixed", 0))
+        cut = min(left, (left * value + 50) // 100 if kind == "percentage" else value)
+        if cut:
+            out.append((code, cut))
+            left -= cut
+    return out
+
+
 def price_lines(wanted: list[tuple[str, int]], prices: list[int], codes: list[str]) -> tuple[list[dict], list[dict]]:
     """Return priced lines and checkout totals. `charged` is what a line really costs the buyer."""
     gross = [price * quantity for (_, quantity), price in zip(wanted, prices, strict=True)]
-    subtotal = left = sum(gross)
-    for code in dict.fromkeys(codes):
-        kind, value = DISCOUNTS.get(code, ("fixed", 0))
-        cut = (left * value + 50) // 100 if kind == "percentage" else value
-        left -= min(cut, left)
-    discount = subtotal - left
+    subtotal = sum(gross)
+    discount = sum(cut for _, cut in applied_discounts(subtotal, codes))
     lines = []
     for (sku, quantity), price, line_gross, cut in zip(wanted, prices, gross, split(discount, gross), strict=True):
         totals = [{"type": "subtotal", "amount": line_gross}]
@@ -39,7 +47,7 @@ def price_lines(wanted: list[tuple[str, int]], prices: list[int], codes: list[st
     totals = [{"type": "subtotal", "amount": subtotal}]
     if discount:
         totals.append({"type": "items_discount", "amount": -discount})
-    totals.append({"type": "total", "amount": left})
+    totals.append({"type": "total", "amount": subtotal - discount})
     return lines, totals
 
 

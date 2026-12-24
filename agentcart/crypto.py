@@ -148,7 +148,8 @@ def jws_payload(token: str) -> dict:
 # --- RFC 9421 HTTP message signatures, with the components UCP requires ----------------
 
 _REQUEST_COMPONENTS = (
-    "@method", "@authority", "@path", "ucp-agent", "idempotency-key", "content-digest", "content-type",
+    "@method", "@authority", "@path", "ucp-agent", "idempotency-key", "webhook-id", "webhook-timestamp",
+    "content-digest", "content-type",
 )  # fmt: skip
 _RESPONSE_COMPONENTS = ("@status", "content-digest", "content-type")
 

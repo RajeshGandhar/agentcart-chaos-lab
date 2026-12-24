@@ -9,6 +9,7 @@ each party, not two.
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import Callable, Generator
 from dataclasses import dataclass, field
 from typing import Any
@@ -66,6 +67,10 @@ class Reply:
 
 
 Task = Generator[Any, Any, Any]
+
+
+def rfc3339(seconds: int) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(seconds))
 
 
 def dumps(body: Any) -> bytes:

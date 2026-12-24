@@ -14,15 +14,17 @@ from .mandates import MandateError, check_time, payment_problems, read_chain, re
 from .runtime import LEEWAY_S, Party, Reply, Request, Sleep, Spawn, Task, dumps
 
 ISSUER = "https://psp.test"
+TEST_CARDS = ("success_token", "4242424242424242")  # published test values, no real card
 
 
 class Psp(Party):
     name = "psp"
 
-    def __init__(self, *args: Any, one_mandate_one_charge: bool = False, **kwargs: Any) -> None:
+    def __init__(self, *args: Any, one_mandate_one_charge: bool = False, test_cards: bool = False, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         # Not required by AP2 v0.2. Off by default; its value is measured in the full run.
         self.one_mandate_one_charge = one_mandate_one_charge
+        self.test_cards = test_cards  # charges without a mandate, for the conformance run only
         self.replies: dict[str, tuple[str, Reply]] = {}
         self.charges: dict[str, dict] = {}
         self.ledger: list[dict] = []
@@ -79,6 +81,8 @@ class Psp(Party):
 
     def _charge(self, request: Request) -> Reply:
         body = request.body
+        if self.test_cards and "test_card" in body:
+            return self._charge_test_card(body, request.sender)
         try:
             chain = read_chain(body["payment_mandate"], self.jwks["user"])
         except (MandateError, KeyError) as error:
@@ -111,6 +115,15 @@ class Psp(Party):
             200,
             {"status": "succeeded", "charge_id": charge_id, "amount": amount, "currency": currency, "payment_receipt": signed},
         )
+
+    def _charge_test_card(self, body: dict, payee: str) -> Reply:
+        if body["test_card"] not in TEST_CARDS:
+            return Reply(402, self._declined("card_declined"))
+        amount, currency, charge_id = body["amount"], body["currency"], self.new_id("ch")
+        signed = receipt(self.key, ISSUER, self.now(), "", payment_id=charge_id, amount=amount, currency=currency)
+        self.charges[charge_id] = {"amount": amount, "currency": currency, "refunded": 0, "payee": payee}
+        self._move("charge", charge_id, amount, currency, receipt=signed)
+        return Reply(200, {"status": "succeeded", "charge_id": charge_id, "amount": amount, "currency": currency, "payment_receipt": signed})
 
     def _late(self, entry: dict) -> Task:
         yield Sleep(10_000)

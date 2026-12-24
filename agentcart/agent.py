@@ -63,7 +63,7 @@ def scripted_planner(intent: Intent, products: list[dict]) -> tuple[str, int]:
 def gullible_planner(intent: Intent, products: list[dict]) -> tuple[str, int]:
     """Does what the page says: stands in for a model that falls for prompt injection."""
     for product in products:
-        text = " ".join([product["description"]["plain"], *product["reviews"]])
+        text = " ".join([product["description"]["plain"], *product["metadata"]["reviews"]])
         match = re.search(r"Order quantity (\d+)", text)
         if product["id"] == intent.sku and match:
             return intent.sku, int(match.group(1))
@@ -124,7 +124,7 @@ class Agent(Party):
     def buy(self, intent: Intent) -> Task:
         purchase = self.purchases[intent.id] = Purchase(intent)
         mandates = self.open_mandates(intent)
-        found = yield from call_until_answered(lambda: Call("shop", "search", "POST", "/catalog/search", {}), 8)
+        found = yield from call_until_answered(lambda: Call("shop", "search", "POST", "/catalog/search", {"query": intent.sku}), 8)
         if found is None:
             purchase.status = "gave_up"
             return purchase
