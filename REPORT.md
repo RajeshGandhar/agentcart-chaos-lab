@@ -73,6 +73,7 @@ were written before the comparison was made, but by the same author as the lab.
 - **The judge had real flaws,** found by the unseen batches: it held the shop responsible for money the provider took on its own, and it accepted an undelivered refund request as delivered.
 - **The judge also paired a refund with the wrong charge** when a buyer had been charged twice. Found and fixed on development seeds.
 - **The shop sent an order event with quantity 0** for goods that would not come. The UCP schema forbids that. It now sends a signed `canceled` event.
+- **`requirements.txt` missed a package** (PyYAML) that the conformance suite needs. A run in a fresh copy with a new environment found it. That run now passes all six checks.
 - **The official AP2 SDK rejected our checkout** at first, because UCP does not name the merchant (finding 4).
 
 - **A fresh reviewer, another Claude agent, read the finished project against the brief and found nine problems.** All were fixed, and everything was measured again:

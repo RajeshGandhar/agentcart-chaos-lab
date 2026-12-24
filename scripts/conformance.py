@@ -10,7 +10,6 @@ import json
 import secrets
 import subprocess
 import sys
-import time
 from collections import Counter
 from pathlib import Path
 
@@ -79,7 +78,7 @@ def measure(*bugs: str) -> dict:
     suite = fetch(CONFORMANCE_REPO, CONFORMANCE_COMMIT, "conformance")
     work = WORK / ("-".join(bugs) or "reference")
     work.mkdir(parents=True, exist_ok=True)
-    secret, started = secrets.token_hex(8), time.monotonic()
+    secret = secrets.token_hex(8)
     with storefront(suite / FLOWER_SHOP, secret, bugs) as url:
         parts = run_suite(suite, work, url["shop"], secret)
     outcomes: dict[str, dict] = {}
@@ -99,7 +98,6 @@ def measure(*bugs: str) -> dict:
         "failed": counts["failed"] + counts["error"] + broken,
         "skipped": counts["skipped"],
         "not_applicable": counts["not_applicable"],
-        "seconds": round(time.monotonic() - started, 1),
         "failures": {n: o for n, o in sorted(outcomes.items()) if o["status"] in ("failed", "error")},
         "gaps": {n: f"{o['category'] or 'not_applicable'}: {o['detail']}" for n, o in sorted(outcomes.items())
                  if o["status"] in ("skipped", "not_applicable")},
@@ -110,7 +108,7 @@ def measure(*bugs: str) -> dict:
 def main() -> int:
     result = measure()
     save("conformance.json", result)
-    print({k: result[k] for k in ("tests", "passed", "failed", "skipped", "not_applicable", "seconds")})
+    print({k: result[k] for k in ("tests", "passed", "failed", "skipped", "not_applicable")})
     return 0 if result["failed"] == 0 else 1
 
 
