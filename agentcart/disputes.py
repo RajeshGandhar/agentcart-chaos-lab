@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from .bugs import BUGS, owner
+from .bugs import BUGS, UNSEEN, owner
 from .evidence import collect, damage
 from .explore import broken_rules, schedule_for
 from .faults import Schedule
@@ -14,6 +14,7 @@ from .verdict import judge
 
 MODES = ("complete", "withheld", "forged", "gaps")
 CASES = (*BUGS, "nobody", "nobody", "nobody")
+UNSEEN_CASES = tuple(UNSEEN)
 
 
 def _without_hostility(schedule: Schedule) -> Schedule:
@@ -32,11 +33,11 @@ def truth_of(schedule: Schedule, bug: str) -> set[str]:
     return guilty
 
 
-def make_dispute(job: tuple[int, int]) -> dict:
+def make_dispute(job: tuple[int, int, tuple[str, ...]]) -> dict:
     """Dispute number `index` of a seed, judged. Returns truth, verdict and how to replay it."""
-    seed, index = job
-    case = CASES[index % len(CASES)]
-    mode = MODES[(index // len(CASES)) % len(MODES)]
+    seed, index, cases = job
+    case = cases[index % len(cases)]
+    mode = MODES[(index // len(cases)) % len(MODES)]
     for attempt in range(5_000):
         schedule = schedule_for(seed, index * 5_000 + attempt)
         bugs = frozenset() if case == "nobody" else frozenset({case})

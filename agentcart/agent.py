@@ -22,7 +22,7 @@ from .mandates import (
     total_of,
     verify_checkout,
 )
-from .runtime import Call, Party, Reply, Request, Sleep, Task, call_until_answered
+from .runtime import Call, Party, Reply, Request, Sleep, Spawn, Task, call_until_answered
 
 COMPLETE_TIMEOUT_MS = 5_000
 COMPLETE_TRIES = 6
@@ -129,6 +129,9 @@ class Agent(Party):
             purchase.status = "gave_up"
             return purchase
         sku, quantity = self.planner(intent, found.body["products"])
+        if "agent_buys_twice" in self.bugs:
+            twin = Purchase(intent)
+            yield Spawn(self._try_to_buy(twin, mandates, sku, quantity, 9))
         rounds = 2 if "agent_rebuys_after_timeout" in self.bugs else 1
         for attempt in range(rounds):
             yield from self._try_to_buy(purchase, mandates, sku, quantity, attempt)

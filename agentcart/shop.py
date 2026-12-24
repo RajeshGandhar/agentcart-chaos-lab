@@ -381,9 +381,11 @@ class Shop(Party):
         """Apply the provider's answer. The money has moved exactly when reply.ok."""
         if session["status"] == "canceled":  # reachable only through shop_cancels_during_payment
             return
-        if reply.ok:
+        if reply.ok and "shop_hides_success" in self.bugs:
+            self._payment_failed(session, attempt, "processor_error")
+        elif reply.ok or "shop_confirms_declined" in self.bugs:
             if session.get("order") is None:
-                self._confirm(session, attempt, reply.body)
+                self._confirm(session, attempt, reply.body if reply.ok else None)
                 yield Spawn(self._ship(session["order"]))
         else:
             self._payment_failed(session, attempt, reply.body.get("error", "payment_failed"))
@@ -434,6 +436,8 @@ class Shop(Party):
             else:
                 refund += refund_for_missing(line["charged"], quantity, quantity - sent)
         yield from self._tell_agent(order, "shipped")
+        if "shop_refunds_half" in self.bugs:
+            refund //= 2
         if refund and order["charge_id"] and "shop_no_refund_on_short_ship" not in self.bugs:
             body = {"charge_id": order["charge_id"], "amount": refund, "reason": "not_shipped"}
             reply = yield from call_until_answered(

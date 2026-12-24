@@ -18,6 +18,18 @@ BUGS: dict[str, str] = {
     "agent_signs_without_checking": "The agent signs whatever the shop quotes without comparing it with the request.",
 }
 
+# Written after the judge was frozen (see git history) and never used to tune it. They measure
+# whether the judge reasons from the rules or has only learned the fifteen bugs above.
+UNSEEN: dict[str, str] = {
+    "shop_confirms_declined": "The shop confirms the order although the provider declined.",
+    "shop_hides_success": "The shop is told the payment succeeded and tells the agent it failed.",
+    "shop_refunds_half": "The shop refunds half of what it owes for missing goods.",
+    "psp_receipt_without_money": "The provider signs a success receipt and moves no money.",
+    "psp_charges_again_later": "The provider repeats a charge by itself some time later.",
+    "psp_overcharges": "The provider takes one per cent more than the amount asked for.",
+    "agent_buys_twice": "The agent runs the same request as two parallel purchases.",
+}
+
 
 def owner(bug: str) -> str:
     return bug.split("_", 1)[0]

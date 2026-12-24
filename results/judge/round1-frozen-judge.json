@@ -1,0 +1,735 @@
+{
+ "label": "round1-frozen-judge",
+ "judge_sha256": "05858c97ec7088d6",
+ "set": "unseen1",
+ "seed": 101,
+ "disputes": 280,
+ "agree": 240,
+ "agreement_pct": 85.71,
+ "by_case": {
+  "shop_confirms_declined": [
+   40,
+   40
+  ],
+  "shop_hides_success": [
+   40,
+   40
+  ],
+  "shop_refunds_half": [
+   40,
+   40
+  ],
+  "psp_receipt_without_money": [
+   40,
+   40
+  ],
+  "psp_charges_again_later": [
+   40,
+   40
+  ],
+  "psp_overcharges": [
+   0,
+   40
+  ],
+  "agent_buys_twice": [
+   40,
+   40
+  ]
+ },
+ "by_evidence": {
+  "complete": [
+   60,
+   70
+  ],
+  "withheld": [
+   60,
+   70
+  ],
+  "forged": [
+   60,
+   70
+  ],
+  "gaps": [
+   60,
+   70
+  ]
+ },
+ "misses": [
+  {
+   "index": 5,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 8178 on a mandate for 8097.",
+    "psp: Took 7073 on a mandate for 7002.",
+    "shop: Owes the buyer 81 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 71 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 12,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 10609 on a mandate for 10503.",
+    "shop: Owes the buyer 106 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 19,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 24753 on a mandate for 24507.",
+    "shop: Owes the buyer 246 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 26,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 21203 on a mandate for 20993.",
+    "shop: Owes the buyer 18204 for goods not sent and asked for a refund of 17994."
+   ]
+  },
+  {
+   "index": 33,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 21203 on a mandate for 20993.",
+    "psp: Took 2830 on a mandate for 2801.",
+    "shop: Owes the buyer 210 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 29 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 40,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 4362 on a mandate for 4318.",
+    "shop: Owes the buyer 44 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 47,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 3032 on a mandate for 3001.",
+    "shop: Owes the buyer 3032 for goods not sent and asked for a refund of 3001."
+   ]
+  },
+  {
+   "index": 54,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 9548 on a mandate for 9453.",
+    "shop: Owes the buyer 95 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 61,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 9087 on a mandate for 8997.",
+    "shop: Owes the buyer 90 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 68,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 2524 on a mandate for 2499.",
+    "psp: Took 6366 on a mandate for 6302.",
+    "shop: Owes the buyer 25 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 64 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 75,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 9548 on a mandate for 9453.",
+    "shop: Owes the buyer 95 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 82,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 5452 on a mandate for 5398.",
+    "psp: Took 3029 on a mandate for 2999.",
+    "shop: Owes the buyer 54 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 30 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 89,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 3183 on a mandate for 3151.",
+    "shop: Owes the buyer 3183 for goods not sent and asked for a refund of 3151."
+   ]
+  },
+  {
+   "index": 96,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 19803 on a mandate for 19606.",
+    "psp: Took 9087 on a mandate for 8997.",
+    "psp: Took 6058 on a mandate for 5998.",
+    "shop: Owes the buyer 14201 for goods not sent and asked for a refund of 14005.",
+    "shop: Owes the buyer 6088 for goods not sent and asked for a refund of 5998.",
+    "shop: Owes the buyer 3059 for goods not sent and asked for a refund of 2999."
+   ]
+  },
+  {
+   "index": 103,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 42406 on a mandate for 41986.",
+    "psp: Took 9548 on a mandate for 9453.",
+    "shop: Owes the buyer 42406 for goods not sent and asked for a refund of 41986.",
+    "shop: Owes the buyer 9548 for goods not sent and asked for a refund of 9453."
+   ]
+  },
+  {
+   "index": 110,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 6568 on a mandate for 6502.",
+    "shop: Owes the buyer 6568 for goods not sent and asked for a refund of 6502."
+   ]
+  },
+  {
+   "index": 117,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 9087 on a mandate for 8997.",
+    "shop: Owes the buyer 90 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 124,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 7270 on a mandate for 7198.",
+    "shop: Owes the buyer 72 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 131,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 7270 on a mandate for 7198.",
+    "shop: Owes the buyer 72 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 138,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 21203 on a mandate for 20993.",
+    "shop: Owes the buyer 15205 for goods not sent and asked for a refund of 14995."
+   ]
+  },
+  {
+   "index": 145,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 21203 on a mandate for 20993.",
+    "psp: Took 8487 on a mandate for 8402.",
+    "psp: Took 6058 on a mandate for 5998.",
+    "shop: Owes the buyer 210 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 85 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 60 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 152,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 8487 on a mandate for 8402.",
+    "psp: Took 7270 on a mandate for 7198.",
+    "shop: Owes the buyer 2885 for goods not sent and asked for a refund of 2801.",
+    "shop: Owes the buyer 72 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 159,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 3537 on a mandate for 3501.",
+    "psp: Took 3537 on a mandate for 3501.",
+    "shop: Owes the buyer 36 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 36 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 166,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 24753 on a mandate for 24507.",
+    "shop: Owes the buyer 17751 for goods not sent and asked for a refund of 17505."
+   ]
+  },
+  {
+   "index": 173,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 5553 on a mandate for 5498.",
+    "shop: Owes the buyer 55 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 180,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 24753 on a mandate for 24507.",
+    "psp: Took 5396 on a mandate for 5342.",
+    "psp: Took 24248 on a mandate for 24007.",
+    "shop: Owes the buyer 246 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 54 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 241 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 187,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 3032 on a mandate for 3001.",
+    "psp: Took 5659 on a mandate for 5602.",
+    "shop: Owes the buyer 31 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 57 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 194,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 19803 on a mandate for 19606.",
+    "shop: Owes the buyer 197 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 201,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 9087 on a mandate for 8997.",
+    "psp: Took 9087 on a mandate for 8997.",
+    "shop: Owes the buyer 9087 for goods not sent and asked for a refund of 8997.",
+    "shop: Owes the buyer 9087 for goods not sent and asked for a refund of 8997."
+   ]
+  },
+  {
+   "index": 208,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 2726 on a mandate for 2699.",
+    "shop: Owes the buyer 27 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 215,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 19083 on a mandate for 18894.",
+    "shop: Owes the buyer 189 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 222,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 19803 on a mandate for 19606.",
+    "shop: Owes the buyer 197 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 229,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 5659 on a mandate for 5602.",
+    "psp: Took 10104 on a mandate for 10003.",
+    "shop: Owes the buyer 57 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 3435 for goods not sent and asked for a refund of 3335."
+   ]
+  },
+  {
+   "index": 236,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 6058 on a mandate for 5998.",
+    "shop: Owes the buyer 3059 for goods not sent and asked for a refund of 2999."
+   ]
+  },
+  {
+   "index": 243,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 16962 on a mandate for 16794.",
+    "shop: Owes the buyer 168 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 250,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 4846 on a mandate for 4798.",
+    "shop: Owes the buyer 48 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 257,
+   "case": "psp_overcharges",
+   "evidence": "complete",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 9087 on a mandate for 8997.",
+    "shop: Owes the buyer 90 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 264,
+   "case": "psp_overcharges",
+   "evidence": "withheld",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 6568 on a mandate for 6502.",
+    "shop: Owes the buyer 6568 for goods not sent and asked for a refund of 6502."
+   ]
+  },
+  {
+   "index": 271,
+   "case": "psp_overcharges",
+   "evidence": "forged",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 24248 on a mandate for 24007.",
+    "psp: Took 3537 on a mandate for 3501.",
+    "psp: Took 8582 on a mandate for 8497.",
+    "shop: Owes the buyer 20818 for goods not sent and asked for a refund of 20578.",
+    "shop: Owes the buyer 36 for goods not sent and asked for no refund.",
+    "shop: Owes the buyer 85 for goods not sent and asked for no refund."
+   ]
+  },
+  {
+   "index": 278,
+   "case": "psp_overcharges",
+   "evidence": "gaps",
+   "truth": [
+    "psp"
+   ],
+   "verdict": [
+    "psp",
+    "shop"
+   ],
+   "reasons": [
+    "psp: Took 2524 on a mandate for 2499.",
+    "shop: Owes the buyer 25 for goods not sent and asked for no refund."
+   ]
+  }
+ ]
+}

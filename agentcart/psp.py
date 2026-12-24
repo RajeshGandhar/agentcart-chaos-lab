@@ -11,7 +11,7 @@ from typing import Any
 
 from .crypto import jcs, jws_sign, sha256_b64u
 from .mandates import MandateError, check_time, payment_problems, read_chain, receipt
-from .runtime import LEEWAY_S, Party, Reply, Request, Sleep, Task, dumps
+from .runtime import LEEWAY_S, Party, Reply, Request, Sleep, Spawn, Task, dumps
 
 ISSUER = "https://psp.test"
 
@@ -57,6 +57,8 @@ class Psp(Party):
         if seen and "psp_ignores_idempotency_key" not in self.bugs:
             return seen[1] if seen[0] == digest else Reply(409, {"error": "idempotency_conflict"})
         reply = action(request)
+        if "psp_charges_again_later" in self.bugs and action == self._charge and reply.ok:
+            yield Spawn(self._again(reply.body["charge_id"]))
         reply.body["idempotency_key"] = request.idem
         self.replies[request.idem] = (digest, reply)
         return reply
@@ -95,11 +97,18 @@ class Psp(Party):
             transaction_id=closed["transaction_id"],
         )
         self.charges[charge_id] = {"amount": amount, "currency": currency, "refunded": 0, "payee": request.sender}
-        self._move("charge", charge_id, amount, currency, receipt=signed, mandate=body["payment_mandate"])
+        moved = amount + amount // 100 + 1 if "psp_overcharges" in self.bugs else amount
+        if "psp_receipt_without_money" not in self.bugs:
+            self._move("charge", charge_id, moved, currency, receipt=signed, mandate=body["payment_mandate"])
         return Reply(
             200,
             {"status": "succeeded", "charge_id": charge_id, "amount": amount, "currency": currency, "payment_receipt": signed},
         )
+
+    def _again(self, charge_id: str) -> Task:
+        yield Sleep(20_000)
+        first = next(e for e in self.ledger if e["charge_id"] == charge_id)
+        self.ledger.append({**first, "charge_id": self.new_id("ch"), "at": self.now()})
 
     def _charge_problem(self, request: Request, chain: Any) -> str | None:
         body, closed = request.body, chain.closed
