@@ -44,3 +44,4 @@ Each entry: what was chosen, what else was possible, why.
     charges an amount that was not signed. Prices are also converted to each currency's own minor unit, at invented rates.
 22. **The signed checkout is the yardstick for an order,** not the shop's own order. The first version compared the shop's order with itself, so a shop could swap the goods after payment and nobody noticed. A review found this.
 23. **The 300 disputes are all real failures.** 100 runs in which nothing went wrong are judged separately, to count false accusations.
+24. **INTERVIEW.md is not kept in this repository.** CLAUDE.md asks for it. It holds the owner's own notes for explaining the project, and nothing the project needs, so it stays with the owner.
