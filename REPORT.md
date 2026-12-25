@@ -90,6 +90,7 @@ were written before the comparison was made, but by the same author as the lab.
 - No live shop was tested, by design.
 - The bank statement is taken as true. A provider that falsifies it is outside what the judge can see. A parcel cannot be proven either.
 - All parties were written by one author. A misreading of a protocol could be repeated in all three; the conformance suite and the AP2 SDK are the outside checks against that.
-- The CI file has not been run on GitHub, because nothing was pushed. Its Python steps were run locally on Windows. A reviewing session ran them on Linux as well, and they passed. In the full
-  `verify.py` there, one test of the official suite could not finish: it must reach ucp.dev, and that network did not allow the host. So check 5 has only been passed on Windows.
+- The CI file had not been run on GitHub while this was being built, because nothing was pushed. Its Python steps were run locally on Windows. A reviewing session ran them on Linux as well, and they passed.
+  CI first ran on GitHub on 25 December 2026 and its fast job passed; how its runs end now is on the repository's Actions page. Its full job is started by hand and has not been started there.
+  In the full `verify.py` on the reviewing session's Linux machine, one test of the official suite could not finish: it must reach ucp.dev, and that network did not allow the host. So check 5 has only been passed on Windows.
 - No person has reviewed the code.
