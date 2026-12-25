@@ -9,6 +9,22 @@ their messages. They do not show what happens to the buyer's money when a reply 
 
 The suite does not claim to test this. It runs without lost replies or short deliveries, and several of these bugs only wake up when those happen. So the chart shows a gap between two kinds of test, not a fault in the suite.
 
+## In plain words
+
+**Who it is for**
+
+- Developers who are adding agent checkout (UCP) or agent payments (AP2) to a shop.
+- Payment and platform teams who need to know who is at fault when an agent's order goes wrong.
+- People building shopping agents, who want to see how an agent behaves when a shop is slow, wrong or hostile.
+
+**Why it is useful.** A shop can pass every format test and still charge a buyer twice when one message arrives late. This lab causes that kind of trouble on purpose, with test money, and shows the shortest story that leads to it.
+
+**How to use it**
+
+1. **Look:** download the repository and open a page in `results/timelines/` to see how a failure is explained.
+2. **Find a bug yourself:** run the `find` command in the quick start. It searches, shrinks the story and names who broke the rule.
+3. **Check your own shop:** run a local copy of it and point the lab at it, as described under [Check another shop](#check-another-shop).
+
 ## What it does
 
 1. Runs a shop, a payment provider with test money and a buyer's agent. Each can be its own HTTP process. They speak UCP `2026-08-25` and AP2 `v0.2.0`.
