@@ -27,7 +27,7 @@ sirf signed records dekh kar batata hai ki galti kiski thi.
 4. **Apni copy saboot nahi hai.** Shop ke paas apna signed refund request hai, iska matlab sirf itna ki usne likha. Provider ko mila ya nahi, yeh tab pata chalta hai jab provider ke paas bhi woh record ho. Yeh galti pehle judge mein thi; naye bugs ne pakdi.
 5. **Achhe score par rukna nahi.** 300 mein 298 sahi aaya, par woh unhi 15 bugs par tha jinke saath judge bana. Isliye judge ke baad naye bugs likhe. Pehla score 85.7% aur 70.0% aaya. Dono README mein hain.
 
-## Das sawaal aur jawab
+## Gyarah sawaal aur jawab
 
 **1. Idempotency key kya hai, aur yahan kyun zaroori hai?**
 Request ke saath ek unique key. Reply kho gaya to shop wahi key ke saath dobara poochta hai, aur provider purana jawab deta hai, naya charge nahi karta. Bug `shop_new_key_on_retry` mein key har baar nayi hai, isliye double charge hota hai.
@@ -58,6 +58,9 @@ Nahi, maine naapa. 15 mein se koi bug poori tarah harmless nahi hua. Repeat wala
 
 **10. Asli duniya mein kitna kaam ka hai?**
 Abhi early hai. aiscan.site ke survey mein 30 stores mein se 21 ke paas UCP profile tha aur AP2 kisi ke paas nahi. Maine kisi live shop ko touch nahi kiya. Bugs maine khud daale hain, asli incidents se nahi liye. Aur project Claude Code se bana hai; yeh chhupana nahi.
+
+**11. Kahin seed aisa to nahi chuna jisme sab bugs mil jaate hain?**
+Yeh sawaal review mein utha. Isliye ek alag script hai, `scripts/other_seeds.py`. Woh paanch aise seeds leti hai jo repo mein kahin aur use nahi hue, aur pandrah ke pandrah bugs dobara dhoondhti hai. Har search mein bug mila, aur sabse lambi story 4 events ki rahi. Bina bug wale system mein un seeds par bhi koi rule nahi toota. Result `results/other_seeds.json` mein hai. Yeh acceptance check nahi hai, bas ek extra saboot hai.
 
 ## Demo mein live badalne wali teen cheezein
 

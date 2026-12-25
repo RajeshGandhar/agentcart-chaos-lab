@@ -1,0 +1,561 @@
+{
+  "seeds": [
+    5150,
+    2027,
+    31337,
+    424242,
+    9000001
+  ],
+  "bugs": 15,
+  "searches": 75,
+  "found": 75,
+  "schedules_per_search": 1500,
+  "most_events": 4,
+  "missed": [],
+  "reference_schedules": 3000,
+  "reference_failures": 0,
+  "reference": [
+    {
+      "seed": 5150,
+      "schedules": 1000,
+      "reference_failures": 0
+    },
+    {
+      "seed": 2027,
+      "schedules": 1000,
+      "reference_failures": 0
+    },
+    {
+      "seed": 31337,
+      "schedules": 1000,
+      "reference_failures": 0
+    }
+  ],
+  "rows": [
+    {
+      "bug": "shop_new_key_on_retry",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 12,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_new_key_on_retry",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_new_key_on_retry",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 13,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_new_key_on_retry",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 13,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_new_key_on_retry",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 5,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_confirms_on_timeout",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 19,
+      "events_after": 4
+    },
+    {
+      "bug": "shop_confirms_on_timeout",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 9,
+      "events_after": 4
+    },
+    {
+      "bug": "shop_confirms_on_timeout",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 77,
+      "events_after": 4
+    },
+    {
+      "bug": "shop_confirms_on_timeout",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 156,
+      "events_after": 4
+    },
+    {
+      "bug": "shop_confirms_on_timeout",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 468,
+      "events_after": 4
+    },
+    {
+      "bug": "shop_gives_up_on_timeout",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 80,
+      "events_after": 3
+    },
+    {
+      "bug": "shop_gives_up_on_timeout",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 110,
+      "events_after": 3
+    },
+    {
+      "bug": "shop_gives_up_on_timeout",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 77,
+      "events_after": 3
+    },
+    {
+      "bug": "shop_gives_up_on_timeout",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 50,
+      "events_after": 3
+    },
+    {
+      "bug": "shop_gives_up_on_timeout",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 18,
+      "events_after": 3
+    },
+    {
+      "bug": "shop_repeats_complete",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 13,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_repeats_complete",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 5,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_repeats_complete",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 9,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_repeats_complete",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 24,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_repeats_complete",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 9,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_no_refund_on_short_ship",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 12,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_no_refund_on_short_ship",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_no_refund_on_short_ship",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 11,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_no_refund_on_short_ship",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 6,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_no_refund_on_short_ship",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_rounds_refund_per_unit",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 46,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_rounds_refund_per_unit",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 4,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_rounds_refund_per_unit",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 40,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_rounds_refund_per_unit",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 7,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_rounds_refund_per_unit",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 15,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_cancels_during_payment",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 22,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_cancels_during_payment",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 18,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_cancels_during_payment",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 9,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_cancels_during_payment",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 30,
+      "events_after": 2
+    },
+    {
+      "bug": "shop_cancels_during_payment",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 10,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_idempotency_key",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 12,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_idempotency_key",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_idempotency_key",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 13,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_idempotency_key",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 13,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_idempotency_key",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 5,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_expiry",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 16,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_expiry",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 39,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_expiry",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 20,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_expiry",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 95,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_expiry",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 40,
+      "events_after": 3
+    },
+    {
+      "bug": "psp_ignores_amount",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_amount",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 9,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_amount",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 27,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_amount",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 5,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_ignores_amount",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 11,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_replays_as_declined",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 12,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_replays_as_declined",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_replays_as_declined",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 13,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_replays_as_declined",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 13,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_replays_as_declined",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 5,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_forgets_refund",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 12,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_forgets_refund",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_forgets_refund",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 11,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_forgets_refund",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 6,
+      "events_after": 2
+    },
+    {
+      "bug": "psp_forgets_refund",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_rebuys_after_timeout",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 19,
+      "events_after": 3
+    },
+    {
+      "bug": "agent_rebuys_after_timeout",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 5,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_rebuys_after_timeout",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 11,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_rebuys_after_timeout",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 24,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_rebuys_after_timeout",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 9,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_obeys_page_text",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 4,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_obeys_page_text",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_obeys_page_text",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 8,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_obeys_page_text",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 12,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_obeys_page_text",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 26,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_signs_without_checking",
+      "seed": 5150,
+      "found": true,
+      "schedules_tried": 4,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_signs_without_checking",
+      "seed": 2027,
+      "found": true,
+      "schedules_tried": 34,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_signs_without_checking",
+      "seed": 31337,
+      "found": true,
+      "schedules_tried": 1,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_signs_without_checking",
+      "seed": 424242,
+      "found": true,
+      "schedules_tried": 3,
+      "events_after": 2
+    },
+    {
+      "bug": "agent_signs_without_checking",
+      "seed": 9000001,
+      "found": true,
+      "schedules_tried": 26,
+      "events_after": 2
+    }
+  ]
+}

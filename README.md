@@ -61,6 +61,9 @@ Then try:
 | Official conformance suite | 88 passed, 0 failed, 84 not run, each with its reason | [conformance.json](results/conformance.json) |
 | Fault schedules explored | 51886 different ones, 0 broke a rule in the reference system | [exploration.json](results/exploration.json) |
 
+**Other seeds.** A reviewing session looked for the fifteen planted bugs again with 5 seeds that are used nowhere else in this repository: 75 of 75 searches found their bug, the longest shrunk story has 4 events,
+and 0 of 3000 more schedules broke a rule in the reference system ([other_seeds.json](results/other_seeds.json)).
+
 **Do not read 99.33% as "the judge is almost always right".** Those disputes come from the fifteen bugs the judge was developed against, with a new seed. On kinds of
 misbehaviour it had never met, its first scores were **85.7%** ([280 disputes](results/judge/round1-frozen-judge.json)) and **70.0%**
 ([200 disputes](results/judge/round2-first-try.json)). One kind it still misses every time: a shop that confirms two orders for one payment (0 of 40 in
@@ -101,6 +104,6 @@ Seeded faults for payments exist, and so does checking AP2 evidence. We found no
 
 Built with [Claude Code](https://claude.com/claude-code), working alone from [SPEC.md](SPEC.md). No person has reviewed the code yet. It was checked by the six checks above, by a second Claude agent that reviewed it against the brief and found nine problems, all fixed,
 by unit tests, by the official AP2 SDK reading our mandates and receipts, by running the same stories in the simulator and in real processes, and by a test that compares the numbers on
-this page with the files in `results/`. [REPORT.md](REPORT.md) lists what failed on the way. [DECISIONS.md](DECISIONS.md) gives the reasons for each choice.
+this page with the files in `results/`. A second Claude Code session reviewed it on 2026-12-25, with seeds of its own and on Linux. [REPORT.md](REPORT.md) lists what failed on the way. [DECISIONS.md](DECISIONS.md) gives the reasons for each choice.
 
 MIT licence.

@@ -65,6 +65,8 @@ were written before the comparison was made, but by the same author as the lab.
   request, from 121 to 83 for a shop that retries under a new key, and from 180 to 85 for a provider that ignores repeat keys (`results/single_use.json`).
 - **Adapter.** On the reference shop: 60 stories, 40 with an order, no broken rule. With one planted bug: two broken rules found, in 3 and 4 steps. On the official sample shop: 60 stories, 43 with an order, no broken rule, but its provider is a mock inside the
   shop and cannot be seen (`results/adapter.json`).
+- **Other seeds.** A reviewing session asked whether the results hang on the seeds used here. `scripts/other_seeds.py` looks for every planted bug again with 5 seeds that are used nowhere else in this
+  repository, and runs the reference system on three of them. Every search found its bug, and no rule broke in the reference system (`results/other_seeds.json`). This is not a new acceptance check.
 - **Problems in the protocols** that this project had to work around are in `findings/`. All but one were already reported by others. None was sent.
 
 ## What went wrong on the way
@@ -88,5 +90,6 @@ were written before the comparison was made, but by the same author as the lab.
 - No live shop was tested, by design.
 - The bank statement is taken as true. A provider that falsifies it is outside what the judge can see. A parcel cannot be proven either.
 - All parties were written by one author. A misreading of a protocol could be repeated in all three; the conformance suite and the AP2 SDK are the outside checks against that.
-- The CI file has not been run on GitHub, because nothing was pushed. Its Python steps were run locally on Windows; Linux was not tried.
+- The CI file has not been run on GitHub, because nothing was pushed. Its Python steps were run locally on Windows. A reviewing session ran them on Linux as well, and they passed. In the full
+  `verify.py` there, one test of the official suite could not finish: it must reach ucp.dev, and that network did not allow the host. So check 5 has only been passed on Windows.
 - No person has reviewed the code.

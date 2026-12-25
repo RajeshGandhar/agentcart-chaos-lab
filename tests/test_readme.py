@@ -17,6 +17,7 @@ def test_readme_numbers_match_the_result_files():
     versus, sample = load("suite_vs_lab.json"), load("adapter.json")["reports"][2]
     first, second, last = (load(f"judge/{n}.json") for n in ("round1-frozen-judge", "round2-first-try", "round2-final-judge"))
     two_orders = last["by_case"]["shop_two_orders_one_payment"]
+    seeds = load("other_seeds.json")
     steps = max(r["lab_events"] for r in versus["rows"])
     expected = [
         f"suite noticed {versus['suite_notices']}. This lab found all {versus['lab_finds']}**",
@@ -37,6 +38,10 @@ def test_readme_numbers_match_the_result_files():
         f"[{second['disputes']} disputes]",
         f"({two_orders[0]} of {two_orders[1]} in",
         f"it played {sample['stories']} stories, {sample['orders']} of which ended in an order, and found no broken rule",
+        f"with {len(seeds['seeds'])} seeds that are used nowhere else in this repository",
+        f"{seeds['found']} of {seeds['searches']} searches found their bug",
+        f"the longest shrunk story has {seeds['most_events']} events",
+        f"and {seeds['reference_failures']} of {seeds['reference_schedules']} more schedules broke a rule",
     ]
     assert sample["findings"] == [] and versus["shop_bugs"] == versus["lab_finds"] == 7
     assert load("model_eval.json")["status"] == "not run"
